@@ -460,6 +460,72 @@ def _compute_window_roi(
     return x1, y1, x2, y2
 
 
+def _open_ffmpeg_writer(out_mp4: str, crf: int = 25) -> subprocess.Popen:
+    """Apre una pipe ffmpeg per codifica H.264 da frame BGR24 a VIDEO_OUT_SIZE."""
+    ffmpeg_bin = shutil.which("ffmpeg")
+    if not ffmpeg_bin:
+        raise RuntimeError("Eseguibile ffmpeg non trovato nel PATH di sistema.")
+    w_out, h_out = VIDEO_OUT_SIZE
+    cmd = [
+        ffmpeg_bin,
+        "-y",
+        "-f", "rawvideo",
+        "-vcodec", "rawvideo",
+        "-pix_fmt", "bgr24",
+        "-s", f"{w_out}x{h_out}",
+        "-r", f"{FPS_VIDEO:.1f}",
+        "-i", "-",
+        "-c:v", "libx264",
+        "-preset", "fast",
+        "-crf", str(crf),
+        "-pix_fmt", "yuv420p",
+        "-movflags", "+faststart",
+        out_mp4,
+    ]
+    return subprocess.Popen(cmd, stdin=subprocess.PIPE, stdout=subprocess.DEVNULL, stderr=subprocess.PIPE)
+
+
+def _close_ffmpeg_writer(proc: subprocess.Popen) -> None:
+    """Chiude stdin della pipe ffmpeg e verifica il codice di uscita."""
+    if proc.stdin is not None and not proc.stdin.closed:
+        proc.stdin.close()
+    stderr_bytes = proc.stderr.read() if proc.stderr else b""
+    ret_code = proc.wait()
+    if ret_code != 0:
+        raise RuntimeError(
+            f"ffmpeg ha restituito codice {ret_code}: {stderr_bytes.decode(errors='ignore')[-500:]}"
+        )
+
+
+def encode_raw_salient_video(
+    clip_specs: List[Tuple[str, int]],
+    out_mp4: str,
+) -> str:
+    """
+    Codifica in streaming il video continuo H.264 dell'azione saliente ridimensionato a 1280x576
+    senza alcun overlay o marcatore visivo (baseline senza visual prompting).
+    """
+    proc = _open_ffmpeg_writer(out_mp4, crf=24)
+    assert proc.stdin is not None
+    try:
+        for v_path, n_expected in clip_specs:
+            cap = cv2.VideoCapture(v_path)
+            local_i = 0
+            while local_i < n_expected and cap.isOpened():
+                ret, raw_frame = cap.read()
+                if not ret:
+                    break
+                resized = cv2.resize(raw_frame, VIDEO_OUT_SIZE, interpolation=cv2.INTER_AREA)
+                proc.stdin.write(resized.tobytes())
+                local_i += 1
+            cap.release()
+    finally:
+        if proc.stdin is not None and not proc.stdin.closed:
+            proc.stdin.close()
+    _close_ffmpeg_writer(proc)
+    return out_mp4
+
+
 def _stream_render_action(
     clip_specs: List[Tuple[str, int]],
     ball_df: pd.DataFrame,
@@ -479,31 +545,7 @@ def _stream_render_action(
     kf_map: Dict[int, str] = {idx: f"Keyframe {int(r * 100)}%" for idx, r in zip(kf_indices, ratios)}
     kf_panels: Dict[int, np.ndarray] = {}
 
-    proc = None
-    if out_mp4 is not None:
-        ffmpeg_bin = shutil.which("ffmpeg")
-        if not ffmpeg_bin:
-            raise RuntimeError("Eseguibile ffmpeg non trovato nel PATH di sistema.")
-        w_out, h_out = VIDEO_OUT_SIZE
-        cmd = [
-            ffmpeg_bin,
-            "-y",
-            "-f", "rawvideo",
-            "-vcodec", "rawvideo",
-            "-pix_fmt", "bgr24",
-            "-s", f"{w_out}x{h_out}",
-            "-r", f"{FPS_VIDEO:.1f}",
-            "-i", "-",
-            "-c:v", "libx264",
-            "-preset", "fast",
-            "-crf", "25",
-            "-pix_fmt", "yuv420p",
-            "-movflags", "+faststart",
-            out_mp4,
-        ]
-        proc = subprocess.Popen(cmd, stdin=subprocess.PIPE, stdout=subprocess.DEVNULL, stderr=subprocess.PIPE)
-        assert proc.stdin is not None
-
+    proc = _open_ffmpeg_writer(out_mp4, crf=25) if out_mp4 is not None else None
     global_idx = 0
     try:
         for v_path, n_expected in clip_specs:
@@ -549,16 +591,11 @@ def _stream_render_action(
                 global_idx += 1
             cap.release()
     finally:
-        if proc is not None and proc.stdin is not None:
+        if proc is not None and proc.stdin is not None and not proc.stdin.closed:
             proc.stdin.close()
 
     if proc is not None:
-        stderr_bytes = proc.stderr.read() if proc.stderr else b""
-        ret_code = proc.wait()
-        if ret_code != 0:
-            raise RuntimeError(
-                f"ffmpeg ha restituito codice {ret_code}: {stderr_bytes.decode(errors='ignore')[-500:]}"
-            )
+        _close_ffmpeg_writer(proc)
 
     ordered_panels = [kf_panels[idx] for idx in kf_indices if idx in kf_panels]
     if len(ordered_panels) == 4:
@@ -633,10 +670,12 @@ def extract_and_map_salient_actions(
     raw_dir: str,
     action_ids: Optional[List[str]] = None,
     generate_video: bool = True,
+    with_raw_video: bool = False,
 ) -> Dict[str, Any]:
     """
     Esegue la calibrazione e genera dati sincronizzati a 25fps, storyboard keyframe
     e video annotati H.264 per le 5 azioni salienti selezionate.
+    Se with_raw_video=True genera anche i rispettivi video puliti (*_raw.mp4).
     """
     pano_dir = os.path.join(raw_dir, "pano")
     track_dir = os.path.join(raw_dir, "Balltrack", "track")
@@ -697,6 +736,11 @@ def extract_and_map_salient_actions(
         if out_mp4 is not None:
             outputs["annotated_mp4"] = os.path.relpath(out_mp4, repo_root).replace("\\", "/")
 
+        if with_raw_video:
+            raw_mp4 = os.path.join(res_out_dir, f"{aid}_raw.mp4")
+            encode_raw_salient_video(clip_specs, raw_mp4)
+            outputs["raw_mp4"] = os.path.relpath(raw_mp4, repo_root).replace("\\", "/")
+
         summary = _compute_action_summary(meta, ball_df, players_df, outputs)
         catalog_entries.append(summary)
         print(
@@ -716,3 +760,48 @@ def extract_and_map_salient_actions(
         json.dump(catalog, f, indent=4)
 
     return catalog
+
+
+def generate_raw_salient_videos(
+    repo_root: str,
+    raw_dir: str,
+    action_ids: Optional[List[str]] = None,
+) -> Dict[str, str]:
+    """
+    Genera i video continui puliti (*_raw.mp4, senza marks) per le azioni salienti
+    e aggiorna salient_actions_catalog.json aggiungendo 'raw_mp4' in 'files'.
+    """
+    pano_dir = os.path.join(raw_dir, "pano")
+    track_dir = os.path.join(raw_dir, "Balltrack", "track")
+    data_out_dir = os.path.join(repo_root, "data", "salient_actions")
+    res_out_dir = os.path.join(repo_root, "results", "salient_actions")
+    os.makedirs(res_out_dir, exist_ok=True)
+
+    selected = [
+        a for a in SALIENT_ACTIONS_5
+        if action_ids is None or a["action_id"] in action_ids
+    ]
+
+    generated: Dict[str, str] = {}
+    for meta in selected:
+        aid = meta["action_id"]
+        print(f"[Raw Video] Codifica {aid}_raw.mp4 (clip {meta['start_clip']:04d}-{meta['end_clip']:04d})...")
+        clip_specs, _ = _build_ball_sequence(meta["start_clip"], meta["end_clip"], pano_dir, track_dir)
+        raw_mp4 = os.path.join(res_out_dir, f"{aid}_raw.mp4")
+        encode_raw_salient_video(clip_specs, raw_mp4)
+        rel_path = os.path.relpath(raw_mp4, repo_root).replace("\\", "/")
+        generated[aid] = rel_path
+        print(f"  -> Salvato {rel_path}")
+
+    catalog_path = os.path.join(data_out_dir, "salient_actions_catalog.json")
+    if os.path.exists(catalog_path):
+        with open(catalog_path, "r", encoding="utf-8") as f:
+            catalog = json.load(f)
+        for entry in catalog.get("actions", []):
+            aid = entry.get("action_id")
+            if aid in generated:
+                entry.setdefault("files", {})["raw_mp4"] = generated[aid]
+        with open(catalog_path, "w", encoding="utf-8") as f:
+            json.dump(catalog, f, indent=4)
+
+    return generated

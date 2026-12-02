@@ -11,7 +11,11 @@ Uso da riga di comando:
 import argparse
 import os
 
-from src.salient_actions import SALIENT_ACTIONS_5, extract_and_map_salient_actions
+from src.salient_actions import (
+    SALIENT_ACTIONS_5,
+    extract_and_map_salient_actions,
+    generate_raw_salient_videos,
+)
 
 
 def main() -> None:
@@ -38,6 +42,16 @@ def main() -> None:
         action="store_true",
         help="Genera solo CSV, catalogo JSON e storyboard keyframe senza codificare i video .mp4",
     )
+    parser.add_argument(
+        "--raw-videos-only",
+        action="store_true",
+        help="Genera solo i video continui puliti (*_raw.mp4, senza marks) e aggiorna il catalogo",
+    )
+    parser.add_argument(
+        "--with-raw-videos",
+        action="store_true",
+        help="Genera anche i video continui puliti (*_raw.mp4) oltre a quelli annotati",
+    )
     args = parser.parse_args()
 
     valid_ids = {a["action_id"] for a in SALIENT_ACTIONS_5}
@@ -49,11 +63,25 @@ def main() -> None:
         if unknown:
             raise ValueError(f"Action ID non validi: {unknown}. Validi: {sorted(valid_ids)}")
 
+    if args.raw_videos_only:
+        generated = generate_raw_salient_videos(
+            repo_root=repo_root,
+            raw_dir=args.raw_dir,
+            action_ids=selected_ids,
+        )
+        print("\n================================================================================")
+        print(f"VIDEO PULITI GENERATI ({len(generated)}):")
+        for aid, rel_p in generated.items():
+            print(f"  - {aid}: {rel_p}")
+        print("================================================================================")
+        return
+
     catalog = extract_and_map_salient_actions(
         repo_root=repo_root,
         raw_dir=args.raw_dir,
         action_ids=selected_ids,
         generate_video=not args.skip_video,
+        with_raw_video=args.with_raw_videos,
     )
 
     print("\n================================================================================")

@@ -120,7 +120,8 @@
                 "ball_csv": "data/salient_actions/action_01_defensive_pressure_clearance_ball_25fps.csv",
                 "players_csv": "data/salient_actions/action_01_defensive_pressure_clearance_players_25fps.csv",
                 "keyframes_jpg": "results/salient_actions/action_01_defensive_pressure_clearance_keyframes.jpg",
-                "annotated_mp4": "results/salient_actions/action_01_defensive_pressure_clearance_annotated.mp4"
+                "annotated_mp4": "results/salient_actions/action_01_defensive_pressure_clearance_annotated.mp4",
+                "raw_mp4": "results/salient_actions/action_01_defensive_pressure_clearance_raw.mp4"
             }
         },
         {
@@ -247,7 +248,8 @@
                 "ball_csv": "data/salient_actions/action_02_midfield_duels_contrasti_ball_25fps.csv",
                 "players_csv": "data/salient_actions/action_02_midfield_duels_contrasti_players_25fps.csv",
                 "keyframes_jpg": "results/salient_actions/action_02_midfield_duels_contrasti_keyframes.jpg",
-                "annotated_mp4": "results/salient_actions/action_02_midfield_duels_contrasti_annotated.mp4"
+                "annotated_mp4": "results/salient_actions/action_02_midfield_duels_contrasti_annotated.mp4",
+                "raw_mp4": "results/salient_actions/action_02_midfield_duels_contrasti_raw.mp4"
             }
         },
         {
@@ -374,7 +376,8 @@
                 "ball_csv": "data/salient_actions/action_03_defensive_corner_scramble_ball_25fps.csv",
                 "players_csv": "data/salient_actions/action_03_defensive_corner_scramble_players_25fps.csv",
                 "keyframes_jpg": "results/salient_actions/action_03_defensive_corner_scramble_keyframes.jpg",
-                "annotated_mp4": "results/salient_actions/action_03_defensive_corner_scramble_annotated.mp4"
+                "annotated_mp4": "results/salient_actions/action_03_defensive_corner_scramble_annotated.mp4",
+                "raw_mp4": "results/salient_actions/action_03_defensive_corner_scramble_raw.mp4"
             }
         },
         {
@@ -485,7 +488,8 @@
                 "ball_csv": "data/salient_actions/action_04_box_to_box_counterattack_ball_25fps.csv",
                 "players_csv": "data/salient_actions/action_04_box_to_box_counterattack_players_25fps.csv",
                 "keyframes_jpg": "results/salient_actions/action_04_box_to_box_counterattack_keyframes.jpg",
-                "annotated_mp4": "results/salient_actions/action_04_box_to_box_counterattack_annotated.mp4"
+                "annotated_mp4": "results/salient_actions/action_04_box_to_box_counterattack_annotated.mp4",
+                "raw_mp4": "results/salient_actions/action_04_box_to_box_counterattack_raw.mp4"
             }
         },
         {
@@ -604,7 +608,8 @@
                 "ball_csv": "data/salient_actions/action_05_offensive_corner_goal_chance_ball_25fps.csv",
                 "players_csv": "data/salient_actions/action_05_offensive_corner_goal_chance_players_25fps.csv",
                 "keyframes_jpg": "results/salient_actions/action_05_offensive_corner_goal_chance_keyframes.jpg",
-                "annotated_mp4": "results/salient_actions/action_05_offensive_corner_goal_chance_annotated.mp4"
+                "annotated_mp4": "results/salient_actions/action_05_offensive_corner_goal_chance_annotated.mp4",
+                "raw_mp4": "results/salient_actions/action_05_offensive_corner_goal_chance_raw.mp4"
             }
         }
     ]
