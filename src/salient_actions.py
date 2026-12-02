@@ -815,6 +815,47 @@ def generate_raw_salient_videos(
     return generated
 
 
+def export_salient_roi_metadata(repo_root: str) -> str:
+    """
+    Esporta in formato JSON compatto per ciascuna delle 5 azioni salienti:
+    - roi_boxes: lista [x1, y1, x2, y2] per frame (crop fluido della Dynamic Action ROI)
+    - ball_xy_m: lista [x_m, y_m] stimata sul campo 105x68m per frame
+    Consente di mappare direttamente i giocatori su *_roi_raw.mp4 senza ri-leggere i video 4K.
+    """
+    data_out_dir = os.path.join(repo_root, "data", "salient_actions")
+    projector = PitchProjector()
+    payload: Dict[str, Any] = {
+        "fps": FPS_VIDEO,
+        "video_out_size": list(VIDEO_OUT_SIZE),
+        "pano_size": [VIDEO_WIDTH_PX, VIDEO_HEIGHT_PX],
+        "actions": {},
+    }
+
+    for meta in SALIENT_ACTIONS_5:
+        aid = meta["action_id"]
+        ball_csv = os.path.join(data_out_dir, f"{aid}_ball_25fps.csv")
+        players_csv = os.path.join(data_out_dir, f"{aid}_players_25fps.csv")
+        if not os.path.exists(ball_csv) or not os.path.exists(players_csv):
+            raise FileNotFoundError(f"CSV mancanti per {aid} in '{data_out_dir}'.")
+
+        ball_df = pd.read_csv(ball_csv)
+        players_df = pd.read_csv(players_csv)
+        roi_boxes = compute_smooth_roi_boxes(ball_df, players_df)
+        ball_uv = ball_df[["ball_x_px", "ball_y_px"]].values.astype(float)
+        ball_m = projector.unproject(ball_uv, clamp=True)
+
+        payload["actions"][aid] = {
+            "total_frames": int(len(ball_df)),
+            "roi_boxes": [[int(b[0]), int(b[1]), int(b[2]), int(b[3])] for b in roi_boxes],
+            "ball_xy_m": [[round(float(m[0]), 1), round(float(m[1]), 1)] for m in ball_m],
+        }
+
+    out_json = os.path.join(data_out_dir, "salient_roi_boxes.json")
+    with open(out_json, "w", encoding="utf-8") as f:
+        json.dump(payload, f, separators=(",", ":"))
+    return out_json
+
+
 def compute_smooth_roi_boxes(
     ball_df: pd.DataFrame,
     players_df: pd.DataFrame,
@@ -990,3 +1031,44 @@ def generate_ablation_roi_videos(
             json.dump(catalog, f, indent=4)
 
     return generated
+
+
+def export_salient_roi_metadata(repo_root: str) -> str:
+    """
+    Esporta in formato JSON compatto per ciascuna delle 5 azioni salienti:
+    - roi_boxes: lista [x1, y1, x2, y2] per frame (crop fluido della Dynamic Action ROI)
+    - ball_xy_m: lista [x_m, y_m] stimata sul campo 105x68m per frame
+    Consente di mappare direttamente i giocatori su *_roi_raw.mp4 senza ri-leggere i video 4K.
+    """
+    data_out_dir = os.path.join(repo_root, "data", "salient_actions")
+    projector = PitchProjector()
+    payload: Dict[str, Any] = {
+        "fps": FPS_VIDEO,
+        "video_out_size": list(VIDEO_OUT_SIZE),
+        "pano_size": [VIDEO_WIDTH_PX, VIDEO_HEIGHT_PX],
+        "actions": {},
+    }
+
+    for meta in SALIENT_ACTIONS_5:
+        aid = meta["action_id"]
+        ball_csv = os.path.join(data_out_dir, f"{aid}_ball_25fps.csv")
+        players_csv = os.path.join(data_out_dir, f"{aid}_players_25fps.csv")
+        if not os.path.exists(ball_csv) or not os.path.exists(players_csv):
+            raise FileNotFoundError(f"CSV mancanti per {aid} in '{data_out_dir}'.")
+
+        ball_df = pd.read_csv(ball_csv)
+        players_df = pd.read_csv(players_csv)
+        roi_boxes = compute_smooth_roi_boxes(ball_df, players_df)
+        ball_uv = ball_df[["ball_x_px", "ball_y_px"]].values.astype(float)
+        ball_m = projector.unproject(ball_uv, clamp=True)
+
+        payload["actions"][aid] = {
+            "total_frames": int(len(ball_df)),
+            "roi_boxes": [[int(b[0]), int(b[1]), int(b[2]), int(b[3])] for b in roi_boxes],
+            "ball_xy_m": [[round(float(m[0]), 1), round(float(m[1]), 1)] for m in ball_m],
+        }
+
+    out_json = os.path.join(data_out_dir, "salient_roi_boxes.json")
+    with open(out_json, "w", encoding="utf-8") as f:
+        json.dump(payload, f, separators=(",", ":"))
+    return out_json

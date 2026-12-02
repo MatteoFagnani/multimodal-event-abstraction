@@ -1,0 +1,64 @@
+{
+    "model": "Qwen/Qwen3-VL-8B-Instruct",
+    "summary_table": [
+        {
+            "Condition": "Test 1: Panorama Raw (No Marks)",
+            "Macro_Accuracy_Pct": 0.0,
+            "Windows_Total": 34,
+            "Stoppage_Pct": 52.9,
+            "Specific_Tactical_Events": 2,
+            "Top_Activity": "Ball_Out_or_Stoppage"
+        },
+        {
+            "Condition": "Test 2: Dynamic Action ROI (No Marks)",
+            "Macro_Accuracy_Pct": 20.0,
+            "Windows_Total": 34,
+            "Stoppage_Pct": 0.0,
+            "Specific_Tactical_Events": 2,
+            "Top_Activity": "Dribbling_or_Carry"
+        },
+        {
+            "Condition": "Test 3: Dynamic Action ROI + Joint Marks",
+            "Macro_Accuracy_Pct": 20.0,
+            "Windows_Total": 34,
+            "Stoppage_Pct": 0.0,
+            "Specific_Tactical_Events": 8,
+            "Top_Activity": "Dribbling_or_Carry"
+        }
+    ],
+    "exp1_pano_raw": {
+        "model": "Qwen/Qwen3-VL-8B-Instruct",
+        "visual_prompting": "none (raw panoramic frames only)",
+        "action_level_accuracy_pct": 0.0,
+        "action_level_count": 5,
+        "window_events_count": 34,
+        "window_activity_distribution": {
+            "Ball_Out_or_Stoppage": 18,
+            "Pass": 9,
+            "Dribbling_or_Carry": 3,
+            "Long_Pass": 2,
+            "Counterattack_Sprint": 1,
+            "Tackle_or_Duel": 1
+        }
+    },
+    "exp2_roi_raw": {
+        "accuracy_pct": 20.0,
+        "activity_distribution": {
+            "Dribbling_or_Carry": 20,
+            "Pass": 7,
+            "Set_Piece_Preparation": 3,
+            "Long_Pass": 2,
+            "Tackle_or_Duel": 1,
+            "Counterattack_Sprint": 1
+        }
+    },
+    "exp3_roi_marks": {
+        "accuracy_pct": 20.0,
+        "activity_distribution": {
+            "Dribbling_or_Carry": 25,
+            "Counterattack_Sprint": 5,
+            "Cross_into_Box": 3,
+            "Pass": 1
+        }
+    }
+}

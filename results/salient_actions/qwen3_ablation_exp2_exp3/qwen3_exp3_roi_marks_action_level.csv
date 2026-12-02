@@ -1,0 +1,66 @@
+condition,action_id,duration_s,expected_category,qwen3_predicted_category,exact_match,free_description,classification_reasoning,latency_free_s,latency_class_s
+Test_3_ROI_Marks,action_01_defensive_pressure_clearance,36.0,Defensive_Action,Counterattack_Goal_Threat,False,"**Chronological Breakdown of the Clip (Tromso IL vs Tottenham Hotspur)**
+
+**0:00 – 0:03 (Clip 63) – Midfield Build-Up & Transition to Right Wing**
+- The ball is in the midfield, near the center circle. Tromso IL (red/white) are in possession, with P6 (nearest to ball) dribbling forward.
+- The camera follows the ball as P6 moves toward the right flank, drawing defenders. The tactical map shows Tromso players spreading out to create width.
+- No immediate threat to goal, but P6 is creating space by moving diagonally toward the right wing.
+
+**0:04 – 0:08 (Clip 64) – Right Wing Progression & First Tackle**
+- P6 continues to dribble along the right wing, approaching the penalty area. The ball trajectory (orange line) shows a curved path as he evades a defender.
+- At 0:06, P6 is challenged by a Tottenham defender (black kit) near the penalty box. The tackle is clean, but P6 maintains control and continues forward.
+- The tactical map shows P2 (Tromso) moving into a supporting position near the penalty area","The sequence shows Tromso IL players rapidly advancing the ball from their defensive third toward the opponent’s goal, with minimal opposition pressure and clear spatial progression. The ball trajectory (orange line) moves forward with purpose, and Tromso players (colored trails) are actively involved in maintaining possession and creating forward momentum. The tactical map confirms the ball is moving toward the opponent’s goal area, and the absence of significant defensive engagement suggests a fluid, attacking phase. This aligns with a counterattack or offensive transition, but since the ball is moving from deep into the opponent’s half with intent to threaten goal, the most accurate classification is a Counterattack_Goal_Threat.
+
+Category: Counterattack_Goal_Threat",19.71,12.07
+Test_3_ROI_Marks,action_02_midfield_duels_contrasti,36.0,High_Intensity_Duels,Midfield_Build_Up,False,"**Chronological Breakdown of the Match Clip (Tromso IL vs Tottenham Hotspur)**
+
+**0:00–0:05 — Midfield Build-Up & Transition**
+- The ball is in the central midfield, near the center circle. Tromso IL (red/white) players are actively involved in possession, with P1 (closest to the ball) receiving and controlling the ball.
+- The tactical map shows Tromso players spread out, with P11 and P14 positioned to support. Tottenham (black kits) are compact, defending deep.
+- The ball is moved sideways and forward, with P1 making a short pass to P12, who is positioned slightly deeper to receive and retain possession.
+- No significant pressure from Tottenham yet; Tromso is maintaining control in the middle third.
+
+**0:06–0:12 — Transition to Right Wing & First Attack**
+- P12 receives the ball and begins to dribble toward the right flank, drawing defenders. The ball trajectory (orange line) shows a curved path as P12 moves laterally.
+- P12’s movement is supported by P14, who drifts into space to create a passing option. The tactical map shows P12 as the closest Trom","The sequence shows Tromso IL players maintaining possession and advancing the ball from midfield toward the opponent’s penalty area, with clear passing sequences and movement patterns indicating a structured build-up. The ball trajectory and player positioning suggest a deliberate, controlled progression rather than a high-intensity duel or counterattack. The tactical map confirms the ball is moving forward with Tromso players maintaining shape and spacing, typical of a midfield build-up phase. No corner kick or defensive scramble is evident, and the pace is not frantic, ruling out high-intensity duels or goal threats.
+
+Category: Midfield_Build_Up",19.78,10.07
+Test_3_ROI_Marks,action_03_defensive_corner_scramble,36.0,Corner_Kick_Defensive_Scramble,Counterattack_Goal_Threat,False,"**Chronological Breakdown of Play (Tromso IL vs Tottenham Hotspur)**
+
+**0.0s – 3.0s: Build-up in the Right Wing (Tromso IL attacking)**
+- The ball is in the right flank, near the 35-meter line. Tromso IL (red/white) players are advancing with the ball, with P6 (closest to ball) making a diagonal run toward the penalty area.
+- The ball is passed forward to P2 (midfielder), who receives it near the edge of the penalty box. The trajectory shows a controlled build-up, with P2 preparing to either shoot or deliver a cross.
+- Tottenham defenders (black kits) are positioned to close down, but no immediate tackles occur.
+
+**3.0s – 8.0s: Transition into the Penalty Box (Tromso IL attacking)**
+- P2 (Tromso) receives the ball inside the penalty box and immediately looks to create a chance. He is surrounded by Tottenham defenders, but the ball is kept under control.
+- P6 (Tromso) makes a run into the box, creating space for a potential shot or pass. The ball is passed to P1 (Tromso) near the penalty","The sequence shows Tromso IL players rapidly transitioning from defense to attack, with the ball being advanced quickly down the flank toward the Tottenham goal. Multiple Tromso players are in motion, creating width and pressure, and the ball is being carried into dangerous areas near the penalty box. The presence of sprinting players (indicated by speed markers above 18 km/h) and the trajectory of the ball suggest an offensive push rather than a defensive or midfield build-up. The closest Tromso player to the ball (P6) is actively involved in the attack, and the minimap confirms the ball is moving toward the opponent’s goal area. This indicates a high-intensity offensive opportunity.
+
+Category: Counterattack_Goal_Threat",19.76,12.16
+Test_3_ROI_Marks,action_04_box_to_box_counterattack,48.0,Counterattack_Goal_Threat,Counterattack_Goal_Threat,True,"**Chronological Breakdown of the Tactical Sequence (Tromso IL vs Tottenham Hotspur)**
+
+---
+
+**0:00 – 0:04 | Build-up in the Tottenham Half (Midfield to Right Wing)**  
+- The ball is advanced from midfield toward the right flank. Tromso’s #12 (red trail) receives the ball near the center circle and begins a diagonal run toward the right wing.  
+- Opponents (Tottenham) are compact, but Tromso’s #12 creates space by cutting inside slightly before passing to #14 (near the right touchline).  
+- Tactical Map: Ball moves from center to right flank. Tromso’s #12 and #14 are in sync, with #14 now in a wide position to stretch the defense.  
+- **Key Action**: Tactical width creation — Tromso is probing the right side to exploit space behind Tottenham’s backline.
+
+---
+
+**0:05 – 0:12 | Transition to Attacking Third (Right Wing to Penalty Box)**  
+- #14 (Tromso) dribbles along the right touchline, drawing defenders. He cuts inside and delivers a low cross into the penalty area.  
+- The cross is aimed toward the far post","The sequence shows Tromso IL players rapidly advancing the ball from their defensive third toward the opponent’s goal, with multiple passes and quick transitions. The ball trajectory (orange line) moves from midfield toward the penalty area, and Tromso players are actively pressing and creating space, indicating an offensive push. The tactical map confirms the ball is moving toward the opponent’s goal, and the closest Tromso player (P2) is consistently near the ball, suggesting coordinated movement to exploit space. This is not a defensive action, nor is it a corner kick or duel-focused play. The rapid progression and attacking intent align with a counterattack or offensive buildup threatening the goal.
+
+Category: Counterattack_Goal_Threat",19.75,11.81
+Test_3_ROI_Marks,action_05_offensive_corner_goal_chance,45.0,Corner_Kick_Offensive_Goal_Chance,Counterattack_Goal_Threat,False,"[0:00 - 0:04]  
+The ball is in the left flank, near the sideline, with Tromsø IL (red/white) in possession. Player P14 (red circle) is closest to the ball and begins a dribbling run down the left wing. The tactical map shows the ball is near the left touchline, just outside the penalty area. Opponents (Tottenham, black kits) are positioned to press, but no immediate tackle occurs.
+
+[0:05 - 0:11]  
+P14 continues his run along the left wing, drawing defenders. He receives a pass from a teammate (P11, green trail) and begins to accelerate toward the penalty area. The ball moves from the left flank into the central midfield zone as P14 advances. The tactical map shows the ball moving toward the center of the pitch, with Tromsø players maintaining a compact shape.
+
+[0:12 - 0:18]  
+P14 cuts inside from the left wing, entering the penalty box. He is now in a one-on-one situation with a Tottenham defender. The ball is now in the penalty area, and P14 is preparing to take a shot or pass. The tactical","The sequence shows Tromso IL players rapidly advancing the ball from their defensive half toward the opponent’s goal, with clear acceleration and coordinated movement toward the penalty area. The ball is consistently moving forward under pressure, and the tactical map indicates a high-velocity transition. The absence of significant defensive formations or duels suggests this is not a defensive or midfield build-up phase. The trajectory and player positioning indicate an offensive push aimed at creating a goal-scoring opportunity, fitting the definition of a counterattack goal threat.
+
+Category: Counterattack_Goal_Threat",19.75,9.67
