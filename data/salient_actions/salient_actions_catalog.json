@@ -1,0 +1,611 @@
+{
+    "dataset": "Alfheim (2013-11-28 Tromso IL vs Tottenham Hotspur - 1st Half)",
+    "fps": 25.0,
+    "calibration_check": "results/salient_actions/calibration_check_clip0000.jpg",
+    "actions_count": 5,
+    "actions": [
+        {
+            "action_id": "action_01_defensive_pressure_clearance",
+            "title": "Azione 01: Pressione Difensiva e Rilancio Liberatorio",
+            "category": "Defensive_Action",
+            "clip_range": [
+                63,
+                74
+            ],
+            "time_range": "19:07:03 - 19:07:39",
+            "description": "Pressione offensiva del Tottenham nell'area destra del Tromso con 7-8 difensori schierati e lungo rilancio liberatorio fino a centrocampo.",
+            "total_frames": 900,
+            "duration_s": 36.0,
+            "active_players_tracked": [
+                2,
+                8,
+                5,
+                6,
+                4,
+                11,
+                14,
+                1
+            ],
+            "ball_total_path_px": 7623.0,
+            "ball_net_displacement_px": 186.4,
+            "top_involved_players": [
+                {
+                    "player_id": 2,
+                    "distance_covered_m": 83.6,
+                    "max_speed_kmh": 19.6,
+                    "min_ball_dist_px": 81.8,
+                    "frames_closest_to_ball": 386
+                },
+                {
+                    "player_id": 8,
+                    "distance_covered_m": 92.2,
+                    "max_speed_kmh": 25.1,
+                    "min_ball_dist_px": 6.8,
+                    "frames_closest_to_ball": 245
+                },
+                {
+                    "player_id": 5,
+                    "distance_covered_m": 90.7,
+                    "max_speed_kmh": 17.3,
+                    "min_ball_dist_px": 73.1,
+                    "frames_closest_to_ball": 133
+                },
+                {
+                    "player_id": 6,
+                    "distance_covered_m": 84.9,
+                    "max_speed_kmh": 18.0,
+                    "min_ball_dist_px": 26.0,
+                    "frames_closest_to_ball": 79
+                }
+            ],
+            "player_metrics": [
+                {
+                    "player_id": 2,
+                    "distance_covered_m": 83.6,
+                    "max_speed_kmh": 19.6,
+                    "min_ball_dist_px": 81.8,
+                    "frames_closest_to_ball": 386
+                },
+                {
+                    "player_id": 8,
+                    "distance_covered_m": 92.2,
+                    "max_speed_kmh": 25.1,
+                    "min_ball_dist_px": 6.8,
+                    "frames_closest_to_ball": 245
+                },
+                {
+                    "player_id": 5,
+                    "distance_covered_m": 90.7,
+                    "max_speed_kmh": 17.3,
+                    "min_ball_dist_px": 73.1,
+                    "frames_closest_to_ball": 133
+                },
+                {
+                    "player_id": 6,
+                    "distance_covered_m": 84.9,
+                    "max_speed_kmh": 18.0,
+                    "min_ball_dist_px": 26.0,
+                    "frames_closest_to_ball": 79
+                },
+                {
+                    "player_id": 4,
+                    "distance_covered_m": 73.6,
+                    "max_speed_kmh": 16.3,
+                    "min_ball_dist_px": 108.1,
+                    "frames_closest_to_ball": 40
+                },
+                {
+                    "player_id": 11,
+                    "distance_covered_m": 91.0,
+                    "max_speed_kmh": 26.3,
+                    "min_ball_dist_px": 124.2,
+                    "frames_closest_to_ball": 11
+                },
+                {
+                    "player_id": 14,
+                    "distance_covered_m": 87.7,
+                    "max_speed_kmh": 18.8,
+                    "min_ball_dist_px": 149.4,
+                    "frames_closest_to_ball": 6
+                },
+                {
+                    "player_id": 1,
+                    "distance_covered_m": 96.5,
+                    "max_speed_kmh": 22.1,
+                    "min_ball_dist_px": 136.3,
+                    "frames_closest_to_ball": 0
+                }
+            ],
+            "files": {
+                "ball_csv": "data/salient_actions/action_01_defensive_pressure_clearance_ball_25fps.csv",
+                "players_csv": "data/salient_actions/action_01_defensive_pressure_clearance_players_25fps.csv",
+                "keyframes_jpg": "results/salient_actions/action_01_defensive_pressure_clearance_keyframes.jpg",
+                "annotated_mp4": "results/salient_actions/action_01_defensive_pressure_clearance_annotated.mp4"
+            }
+        },
+        {
+            "action_id": "action_02_midfield_duels_contrasti",
+            "title": "Azione 02: Contrasti e Duelli ad Alta Intensita",
+            "category": "High_Intensity_Duels",
+            "clip_range": [
+                152,
+                163
+            ],
+            "time_range": "19:11:30 - 19:12:06",
+            "description": "Sequenza serrata di contrasti e duelli a centrocampo e sulla fascia destra con continue inversioni di traiettoria della palla e scatti oltre 22 km/h.",
+            "total_frames": 900,
+            "duration_s": 36.0,
+            "active_players_tracked": [
+                12,
+                2,
+                1,
+                6,
+                8,
+                4,
+                5,
+                11,
+                14
+            ],
+            "ball_total_path_px": 9582.4,
+            "ball_net_displacement_px": 911.5,
+            "top_involved_players": [
+                {
+                    "player_id": 12,
+                    "distance_covered_m": 76.8,
+                    "max_speed_kmh": 26.2,
+                    "min_ball_dist_px": 93.8,
+                    "frames_closest_to_ball": 302
+                },
+                {
+                    "player_id": 2,
+                    "distance_covered_m": 58.9,
+                    "max_speed_kmh": 17.7,
+                    "min_ball_dist_px": 332.3,
+                    "frames_closest_to_ball": 229
+                },
+                {
+                    "player_id": 1,
+                    "distance_covered_m": 74.0,
+                    "max_speed_kmh": 23.3,
+                    "min_ball_dist_px": 6.9,
+                    "frames_closest_to_ball": 182
+                },
+                {
+                    "player_id": 6,
+                    "distance_covered_m": 61.5,
+                    "max_speed_kmh": 15.6,
+                    "min_ball_dist_px": 13.7,
+                    "frames_closest_to_ball": 170
+                }
+            ],
+            "player_metrics": [
+                {
+                    "player_id": 12,
+                    "distance_covered_m": 76.8,
+                    "max_speed_kmh": 26.2,
+                    "min_ball_dist_px": 93.8,
+                    "frames_closest_to_ball": 302
+                },
+                {
+                    "player_id": 2,
+                    "distance_covered_m": 58.9,
+                    "max_speed_kmh": 17.7,
+                    "min_ball_dist_px": 332.3,
+                    "frames_closest_to_ball": 229
+                },
+                {
+                    "player_id": 1,
+                    "distance_covered_m": 74.0,
+                    "max_speed_kmh": 23.3,
+                    "min_ball_dist_px": 6.9,
+                    "frames_closest_to_ball": 182
+                },
+                {
+                    "player_id": 6,
+                    "distance_covered_m": 61.5,
+                    "max_speed_kmh": 15.6,
+                    "min_ball_dist_px": 13.7,
+                    "frames_closest_to_ball": 170
+                },
+                {
+                    "player_id": 8,
+                    "distance_covered_m": 97.4,
+                    "max_speed_kmh": 23.4,
+                    "min_ball_dist_px": 172.7,
+                    "frames_closest_to_ball": 10
+                },
+                {
+                    "player_id": 4,
+                    "distance_covered_m": 66.3,
+                    "max_speed_kmh": 21.0,
+                    "min_ball_dist_px": 368.4,
+                    "frames_closest_to_ball": 7
+                },
+                {
+                    "player_id": 5,
+                    "distance_covered_m": 87.0,
+                    "max_speed_kmh": 17.6,
+                    "min_ball_dist_px": 189.6,
+                    "frames_closest_to_ball": 0
+                },
+                {
+                    "player_id": 11,
+                    "distance_covered_m": 87.6,
+                    "max_speed_kmh": 19.8,
+                    "min_ball_dist_px": 278.2,
+                    "frames_closest_to_ball": 0
+                },
+                {
+                    "player_id": 14,
+                    "distance_covered_m": 74.0,
+                    "max_speed_kmh": 17.7,
+                    "min_ball_dist_px": 183.1,
+                    "frames_closest_to_ball": 0
+                }
+            ],
+            "files": {
+                "ball_csv": "data/salient_actions/action_02_midfield_duels_contrasti_ball_25fps.csv",
+                "players_csv": "data/salient_actions/action_02_midfield_duels_contrasti_players_25fps.csv",
+                "keyframes_jpg": "results/salient_actions/action_02_midfield_duels_contrasti_keyframes.jpg",
+                "annotated_mp4": "results/salient_actions/action_02_midfield_duels_contrasti_annotated.mp4"
+            }
+        },
+        {
+            "action_id": "action_03_defensive_corner_scramble",
+            "title": "Azione 03: Calcio d'Angolo Difensivo e Mischia in Area",
+            "category": "Corner_Kick_Defensive_Scramble",
+            "clip_range": [
+                198,
+                209
+            ],
+            "time_range": "19:13:48 - 19:14:24",
+            "description": "Calcio d'angolo dalla bandierina superiore destra con tutti i 9 giocatori del Tromso raccolti nella propria area di rigore, battuta, contrasto aereo e mischia sotto porta.",
+            "total_frames": 900,
+            "duration_s": 36.0,
+            "active_players_tracked": [
+                6,
+                14,
+                2,
+                1,
+                4,
+                12,
+                11,
+                5,
+                8
+            ],
+            "ball_total_path_px": 2891.4,
+            "ball_net_displacement_px": 266.9,
+            "top_involved_players": [
+                {
+                    "player_id": 6,
+                    "distance_covered_m": 52.5,
+                    "max_speed_kmh": 11.4,
+                    "min_ball_dist_px": 113.0,
+                    "frames_closest_to_ball": 382
+                },
+                {
+                    "player_id": 14,
+                    "distance_covered_m": 59.8,
+                    "max_speed_kmh": 20.1,
+                    "min_ball_dist_px": 33.0,
+                    "frames_closest_to_ball": 173
+                },
+                {
+                    "player_id": 2,
+                    "distance_covered_m": 90.3,
+                    "max_speed_kmh": 21.0,
+                    "min_ball_dist_px": 0.8,
+                    "frames_closest_to_ball": 114
+                },
+                {
+                    "player_id": 1,
+                    "distance_covered_m": 78.1,
+                    "max_speed_kmh": 24.7,
+                    "min_ball_dist_px": 21.4,
+                    "frames_closest_to_ball": 106
+                }
+            ],
+            "player_metrics": [
+                {
+                    "player_id": 6,
+                    "distance_covered_m": 52.5,
+                    "max_speed_kmh": 11.4,
+                    "min_ball_dist_px": 113.0,
+                    "frames_closest_to_ball": 382
+                },
+                {
+                    "player_id": 14,
+                    "distance_covered_m": 59.8,
+                    "max_speed_kmh": 20.1,
+                    "min_ball_dist_px": 33.0,
+                    "frames_closest_to_ball": 173
+                },
+                {
+                    "player_id": 2,
+                    "distance_covered_m": 90.3,
+                    "max_speed_kmh": 21.0,
+                    "min_ball_dist_px": 0.8,
+                    "frames_closest_to_ball": 114
+                },
+                {
+                    "player_id": 1,
+                    "distance_covered_m": 78.1,
+                    "max_speed_kmh": 24.7,
+                    "min_ball_dist_px": 21.4,
+                    "frames_closest_to_ball": 106
+                },
+                {
+                    "player_id": 4,
+                    "distance_covered_m": 68.1,
+                    "max_speed_kmh": 20.4,
+                    "min_ball_dist_px": 89.3,
+                    "frames_closest_to_ball": 66
+                },
+                {
+                    "player_id": 12,
+                    "distance_covered_m": 94.8,
+                    "max_speed_kmh": 17.7,
+                    "min_ball_dist_px": 1.4,
+                    "frames_closest_to_ball": 54
+                },
+                {
+                    "player_id": 11,
+                    "distance_covered_m": 84.3,
+                    "max_speed_kmh": 27.4,
+                    "min_ball_dist_px": 107.6,
+                    "frames_closest_to_ball": 5
+                },
+                {
+                    "player_id": 5,
+                    "distance_covered_m": 73.5,
+                    "max_speed_kmh": 14.1,
+                    "min_ball_dist_px": 100.9,
+                    "frames_closest_to_ball": 0
+                },
+                {
+                    "player_id": 8,
+                    "distance_covered_m": 93.9,
+                    "max_speed_kmh": 19.5,
+                    "min_ball_dist_px": 127.5,
+                    "frames_closest_to_ball": 0
+                }
+            ],
+            "files": {
+                "ball_csv": "data/salient_actions/action_03_defensive_corner_scramble_ball_25fps.csv",
+                "players_csv": "data/salient_actions/action_03_defensive_corner_scramble_players_25fps.csv",
+                "keyframes_jpg": "results/salient_actions/action_03_defensive_corner_scramble_keyframes.jpg",
+                "annotated_mp4": "results/salient_actions/action_03_defensive_corner_scramble_annotated.mp4"
+            }
+        },
+        {
+            "action_id": "action_04_box_to_box_counterattack",
+            "title": "Azione 04: Contropiede Veloce Box-to-Box",
+            "category": "Counterattack_Goal_Threat",
+            "clip_range": [
+                536,
+                551
+            ],
+            "time_range": "19:30:42 - 19:31:30",
+            "description": "Transizione rapida lungo l'intero campo dall'area sinistra fino all'area di rigore del Tromso con picco di sprint collettivi oltre 22 km/h.",
+            "total_frames": 1200,
+            "duration_s": 48.0,
+            "active_players_tracked": [
+                14,
+                2,
+                12,
+                4,
+                1,
+                6,
+                8
+            ],
+            "ball_total_path_px": 10073.5,
+            "ball_net_displacement_px": 2810.5,
+            "top_involved_players": [
+                {
+                    "player_id": 14,
+                    "distance_covered_m": 132.7,
+                    "max_speed_kmh": 24.3,
+                    "min_ball_dist_px": 15.2,
+                    "frames_closest_to_ball": 291
+                },
+                {
+                    "player_id": 2,
+                    "distance_covered_m": 174.5,
+                    "max_speed_kmh": 30.0,
+                    "min_ball_dist_px": 43.5,
+                    "frames_closest_to_ball": 288
+                },
+                {
+                    "player_id": 12,
+                    "distance_covered_m": 130.2,
+                    "max_speed_kmh": 19.7,
+                    "min_ball_dist_px": 68.4,
+                    "frames_closest_to_ball": 275
+                },
+                {
+                    "player_id": 4,
+                    "distance_covered_m": 122.6,
+                    "max_speed_kmh": 25.9,
+                    "min_ball_dist_px": 30.5,
+                    "frames_closest_to_ball": 145
+                }
+            ],
+            "player_metrics": [
+                {
+                    "player_id": 14,
+                    "distance_covered_m": 132.7,
+                    "max_speed_kmh": 24.3,
+                    "min_ball_dist_px": 15.2,
+                    "frames_closest_to_ball": 291
+                },
+                {
+                    "player_id": 2,
+                    "distance_covered_m": 174.5,
+                    "max_speed_kmh": 30.0,
+                    "min_ball_dist_px": 43.5,
+                    "frames_closest_to_ball": 288
+                },
+                {
+                    "player_id": 12,
+                    "distance_covered_m": 130.2,
+                    "max_speed_kmh": 19.7,
+                    "min_ball_dist_px": 68.4,
+                    "frames_closest_to_ball": 275
+                },
+                {
+                    "player_id": 4,
+                    "distance_covered_m": 122.6,
+                    "max_speed_kmh": 25.9,
+                    "min_ball_dist_px": 30.5,
+                    "frames_closest_to_ball": 145
+                },
+                {
+                    "player_id": 1,
+                    "distance_covered_m": 185.1,
+                    "max_speed_kmh": 31.1,
+                    "min_ball_dist_px": 49.0,
+                    "frames_closest_to_ball": 142
+                },
+                {
+                    "player_id": 6,
+                    "distance_covered_m": 136.9,
+                    "max_speed_kmh": 24.4,
+                    "min_ball_dist_px": 135.7,
+                    "frames_closest_to_ball": 45
+                },
+                {
+                    "player_id": 8,
+                    "distance_covered_m": 171.1,
+                    "max_speed_kmh": 26.9,
+                    "min_ball_dist_px": 63.9,
+                    "frames_closest_to_ball": 14
+                }
+            ],
+            "files": {
+                "ball_csv": "data/salient_actions/action_04_box_to_box_counterattack_ball_25fps.csv",
+                "players_csv": "data/salient_actions/action_04_box_to_box_counterattack_players_25fps.csv",
+                "keyframes_jpg": "results/salient_actions/action_04_box_to_box_counterattack_keyframes.jpg",
+                "annotated_mp4": "results/salient_actions/action_04_box_to_box_counterattack_annotated.mp4"
+            }
+        },
+        {
+            "action_id": "action_05_offensive_corner_goal_chance",
+            "title": "Azione 05: Calcio d'Angolo Offensivo e Occasione da Gol",
+            "category": "Corner_Kick_Offensive_Goal_Chance",
+            "clip_range": [
+                720,
+                734
+            ],
+            "time_range": "19:39:54 - 19:40:39",
+            "description": "Calcio d'angolo offensivo del Tromso dalla bandierina superiore sinistra con 6 giocatori in area Tottenham, traversone davanti alla porta e ribattuta al limite dell'area.",
+            "total_frames": 1125,
+            "duration_s": 45.0,
+            "active_players_tracked": [
+                2,
+                14,
+                11,
+                4,
+                1,
+                6,
+                8,
+                12
+            ],
+            "ball_total_path_px": 3905.2,
+            "ball_net_displacement_px": 432.9,
+            "top_involved_players": [
+                {
+                    "player_id": 2,
+                    "distance_covered_m": 66.8,
+                    "max_speed_kmh": 14.4,
+                    "min_ball_dist_px": 234.9,
+                    "frames_closest_to_ball": 369
+                },
+                {
+                    "player_id": 14,
+                    "distance_covered_m": 83.3,
+                    "max_speed_kmh": 19.9,
+                    "min_ball_dist_px": 34.3,
+                    "frames_closest_to_ball": 270
+                },
+                {
+                    "player_id": 11,
+                    "distance_covered_m": 80.4,
+                    "max_speed_kmh": 19.4,
+                    "min_ball_dist_px": 24.2,
+                    "frames_closest_to_ball": 244
+                },
+                {
+                    "player_id": 4,
+                    "distance_covered_m": 97.5,
+                    "max_speed_kmh": 22.2,
+                    "min_ball_dist_px": 13.9,
+                    "frames_closest_to_ball": 133
+                }
+            ],
+            "player_metrics": [
+                {
+                    "player_id": 2,
+                    "distance_covered_m": 66.8,
+                    "max_speed_kmh": 14.4,
+                    "min_ball_dist_px": 234.9,
+                    "frames_closest_to_ball": 369
+                },
+                {
+                    "player_id": 14,
+                    "distance_covered_m": 83.3,
+                    "max_speed_kmh": 19.9,
+                    "min_ball_dist_px": 34.3,
+                    "frames_closest_to_ball": 270
+                },
+                {
+                    "player_id": 11,
+                    "distance_covered_m": 80.4,
+                    "max_speed_kmh": 19.4,
+                    "min_ball_dist_px": 24.2,
+                    "frames_closest_to_ball": 244
+                },
+                {
+                    "player_id": 4,
+                    "distance_covered_m": 97.5,
+                    "max_speed_kmh": 22.2,
+                    "min_ball_dist_px": 13.9,
+                    "frames_closest_to_ball": 133
+                },
+                {
+                    "player_id": 1,
+                    "distance_covered_m": 67.0,
+                    "max_speed_kmh": 23.7,
+                    "min_ball_dist_px": 349.9,
+                    "frames_closest_to_ball": 31
+                },
+                {
+                    "player_id": 6,
+                    "distance_covered_m": 87.3,
+                    "max_speed_kmh": 19.8,
+                    "min_ball_dist_px": 126.8,
+                    "frames_closest_to_ball": 28
+                },
+                {
+                    "player_id": 8,
+                    "distance_covered_m": 74.6,
+                    "max_speed_kmh": 15.6,
+                    "min_ball_dist_px": 9.9,
+                    "frames_closest_to_ball": 27
+                },
+                {
+                    "player_id": 12,
+                    "distance_covered_m": 69.2,
+                    "max_speed_kmh": 17.6,
+                    "min_ball_dist_px": 12.6,
+                    "frames_closest_to_ball": 23
+                }
+            ],
+            "files": {
+                "ball_csv": "data/salient_actions/action_05_offensive_corner_goal_chance_ball_25fps.csv",
+                "players_csv": "data/salient_actions/action_05_offensive_corner_goal_chance_players_25fps.csv",
+                "keyframes_jpg": "results/salient_actions/action_05_offensive_corner_goal_chance_keyframes.jpg",
+                "annotated_mp4": "results/salient_actions/action_05_offensive_corner_goal_chance_annotated.mp4"
+            }
+        }
+    ]
+}
