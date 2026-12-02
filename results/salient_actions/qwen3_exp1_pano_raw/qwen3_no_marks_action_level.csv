@@ -1,0 +1,56 @@
+action_id,duration_s,expected_category,qwen3_predicted_category,exact_match,free_description,classification_reasoning,latency_free_s,latency_class_s
+action_01_defensive_pressure_clearance,36.0,Defensive_Action,Midfield_Build_Up,False,"In this panoramic night-time sequence of a football match between Tromsø IL (in red/white striped kits) and Tottenham Hotspur (in all-black kits), the play unfolds across the central and attacking thirds of the pitch, with a clear emphasis on Tottenham’s possession and pressing.
+
+**0:00–0:05 — Midfield Build-Up & Transition**  
+The play begins in the center of the field, with Tottenham controlling possession. Players in black are seen passing the ball methodically through the midfield, maintaining a compact shape. The camera’s wide-angle view captures the full breadth of the pitch, showing Tromsø players in red/white striped kits retreating to defend, forming a defensive line just beyond the center circle. No set pieces occur yet, but there is a clear intent to build toward the opponent’s half.
+
+**0:06–0:12 — Transition to Attack & First Threat**  
+Tottenham’s midfielders advance the ball toward the left flank. A diagonal pass is delivered into the attacking third, where a Tottenham winger in black receives the ball near the edge of the penalty area. The play shifts to the left side of the pitch, with Tromsø defenders pressing high to disrupt the attack. A quick one-two between two Tottenham players creates a momentary gap, but the ball is cleared by a Tromsø defender before a","The sequence shows Tottenham Hotspur (in black) maintaining possession and advancing the ball from their defensive third toward the opponent’s penalty area, with players making coordinated passes and movements to progress the attack. This indicates a structured, forward-oriented phase of play rather than a defensive or set-piece situation. The movement suggests an offensive build-up rather than a direct counterattack or duels. The players are not clustered in a defensive shape, nor are they preparing for or reacting to a corner kick. The visual flow is consistent with midfield build-up play, where the team is methodically moving the ball toward goal.
+
+Category: Midfield_Build_Up",27.93,9.8
+action_02_midfield_duels_contrasti,36.0,High_Intensity_Duels,Midfield_Build_Up,False,"In this panoramic night-time sequence of a football match between Tromsø IL (in red/white striped kits) and Tottenham Hotspur (in all-black kits), the play unfolds across the central and midfield areas of the pitch, with both teams maintaining a relatively balanced structure. The camera’s wide-angle view captures the entire field, allowing for a comprehensive analysis of movement and tactics.
+
+**0:00–0:05 — Midfield Build-Up and Possession**
+The play begins in the central midfield, with Tottenham Hotspur controlling possession. Their players are positioned in a compact, organized shape, maintaining short passing sequences to retain control. Tromsø IL presses high, attempting to disrupt the rhythm, but Tottenham’s midfielders maintain composure, moving the ball sideways and forward with precision. No set pieces occur during this phase.
+
+**0:06–0:12 — Transition and Pressure**
+Tromsø IL pushes forward, forcing Tottenham to retreat slightly. A few midfield duels occur as both teams vie for possession, with Tottenham’s defenders making timely interceptions. A quick counterattack by Tromsø IL is thwarted by a well-timed tackle from a Tottenham midfielder near the center circle. The ball is cleared back to Tottenham’s defensive line.
+
+**0:13–0:18 — Defensive Organization and Counterplay**
+Tottenham regains possession","The players are spread across the field, maintaining positional structure and moving the ball in a controlled manner through the midfield, indicating a phase of building play from the center. There are no signs of immediate attacking threats, defensive collapses, or set-piece situations. The movement suggests a deliberate, organized transition rather than chaotic or high-stakes duels.
+
+Category: Midfield_Build_Up",19.92,6.32
+action_03_defensive_corner_scramble,36.0,Corner_Kick_Defensive_Scramble,Other,False,"In this panoramic night-time sequence of a football match between Tromsø IL (in red/white striped kits) and Tottenham Hotspur (in all-black kits), the play unfolds across the central and attacking thirds of the pitch, with a clear emphasis on Tottenham’s possession and pressing.
+
+**0:00–0:05 — Build-up and midfield control**  
+The play begins in the midfield, with Tottenham dominating possession. Their players circulate the ball near the center circle, maintaining a compact shape. Tromsø’s defenders are positioned deep, attempting to disrupt passing lanes. No set pieces occur yet, but there’s a noticeable tempo shift as Tottenham looks to transition into attack.
+
+**0:06–0:12 — Transition to attack**  
+Tottenham pushes forward, with a central midfielder receiving the ball near the edge of the opponent’s half. A quick one-two exchange occurs, and the ball is moved toward the right flank. A wide player receives a pass and begins to dribble toward the byline, drawing defenders. This is a clear attacking phase, with no immediate threat to goal yet.
+
+**0:13–0:18 — Cross and aerial duel**  
+The wide player delivers a cross into the penalty area. A Tottenham striker leaps to meet it, but a Tromsø defender jumps to intercept. The ball is cleared just off","The players are spread across the field with minimal pressing or intense duels, and no corner kick is being executed or threatened. The movement suggests a transitional phase where teams are repositioning, likely after a stoppage or during a lull in play, indicating a lack of immediate high-intensity action or goal threat. The absence of coordinated build-up or defensive scramble further supports this observation.
+
+Category: Other",19.97,6.83
+action_04_box_to_box_counterattack,48.0,Counterattack_Goal_Threat,Midfield_Build_Up,False,"In this panoramic night-time sequence of a football match between Tromsø IL (in red/white striped kits) and Tottenham Hotspur (in all-black kits), the play unfolds across the central and midfield areas of the pitch, with a clear emphasis on positional control and transition.
+
+0:00–0:05: The match begins with Tottenham Hotspur in possession, maintaining control in the midfield. Players in black are seen passing the ball horizontally across the center circle, probing for gaps. The play is methodical, with minimal pressing from Tromsø, who are positioned defensively in their own half.
+
+0:06–0:12: A Tottenham player advances toward the center circle, receiving a pass and making a short diagonal pass to a teammate on the right flank. The ball is then quickly moved back into the midfield, avoiding direct confrontation. Tromsø players are compact, maintaining a low defensive line and intercepting only sporadically.
+
+0:13–0:20: The ball is worked toward the left side of the pitch, where a Tottenham player attempts a cross into the penalty area. However, the cross is either blocked or cleared by a Tromsø defender. The play transitions back to midfield, with Tottenham maintaining possession and looking to build from the center.
+
+0:21–0:28: A quick transition occurs as","The sequence shows Tottenham Hotspur (in black) maintaining possession and advancing the ball from midfield toward the opponent’s half, with players in organized movement to retain control and create scoring opportunities. This indicates a structured, purposeful build-up rather than chaotic duels, defensive scrambles, or set-piece situations. The players are not engaged in high-intensity duels or counterattacks, and the ball is not near the corner areas. The consistent forward progression and spatial organization suggest a deliberate midfield build-up phase.
+
+Category: Midfield_Build_Up",20.04,8.7
+action_05_offensive_corner_goal_chance,45.0,Corner_Kick_Offensive_Goal_Chance,Midfield_Build_Up,False,"In this panoramic night-time sequence of a football match between Tromsø IL (in red/white striped kits) and Tottenham Hotspur (in all-black kits), the play unfolds across the central and attacking thirds of the pitch, with a clear emphasis on Tottenham’s possession and pressing.
+
+0:00–0:05 — The match begins with Tottenham in control, holding possession in their own half. The ball is worked forward slowly, with short passing sequences near the center circle. No immediate threat is generated, but the movement suggests a buildup play.
+
+0:06–0:12 — A Tottenham player advances toward the midfield, drawing a defender. A quick one-two exchange occurs near the center circle, allowing a midfielder to push forward into the opponent’s half. The play remains methodical, with no clear set piece or cross yet.
+
+0:13–0:19 — The ball is moved wide to the left flank. A Tottenham winger receives the ball and begins a dribbling run toward the byline. The defender attempts to close down, but the winger cuts inside, creating a 1v1 situation near the edge of the penalty area. The defender wins the ball back with a sliding tackle, but the ball remains loose.
+
+0:20–0:25 — The ball is cleared by a Tromsø defender, who kicks it high","The sequence shows a wide, static panoramic view of a football match at night, with players spread across the field. There is no clear indication of a corner kick being taken or defended, nor is there a focused counterattack or high-intensity duels. The players appear to be in a relatively organized, spaced-out formation, suggesting a phase of possession or transition rather than a specific tactical event like a corner or intense duel. The movement is general and spread out, consistent with midfield build-up play. 
+
+Category: Midfield_Build_Up",20.1,8.58

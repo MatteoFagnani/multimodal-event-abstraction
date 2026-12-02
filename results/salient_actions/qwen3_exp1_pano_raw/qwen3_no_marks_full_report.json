@@ -1,0 +1,15 @@
+{
+    "model": "Qwen/Qwen3-VL-8B-Instruct",
+    "visual_prompting": "none (raw panoramic frames only)",
+    "action_level_accuracy_pct": 0.0,
+    "action_level_count": 5,
+    "window_events_count": 34,
+    "window_activity_distribution": {
+        "Ball_Out_or_Stoppage": 18,
+        "Pass": 9,
+        "Dribbling_or_Carry": 3,
+        "Long_Pass": 2,
+        "Counterattack_Sprint": 1,
+        "Tackle_or_Duel": 1
+    }
+}

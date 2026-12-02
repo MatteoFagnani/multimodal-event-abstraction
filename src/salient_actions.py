@@ -15,6 +15,7 @@ from typing import Any, Dict, List, Optional, Tuple
 import cv2
 import numpy as np
 import pandas as pd
+from scipy.ndimage import gaussian_filter1d
 
 from .config import PITCH_LENGTH_M, PITCH_WIDTH_M, VIDEO_HEIGHT_PX, VIDEO_WIDTH_PX
 from .pitch_projection import PitchProjector
@@ -292,6 +293,7 @@ def _render_joint_overlay(
     crop_bbox: Optional[Tuple[int, int, int, int]] = None,
     target_size: Tuple[int, int] = VIDEO_OUT_SIZE,
     panel_tag: Optional[str] = None,
+    neutral_hud: bool = False,
 ) -> np.ndarray:
     """
     Esegue il rendering del frame annotato combinato (traiettoria palla + traiettorie/ID giocatori)
@@ -376,6 +378,12 @@ def _render_joint_overlay(
         hud = (
             f"{panel_tag} | t={t_sec:4.1f}s (Clip {ball_now['clip_id']}) | "
             f"Nearest: P{closest_pid} ({ball_now['closest_player_dist_px']:.0f}px)"
+        )
+    elif neutral_hud:
+        hud = (
+            f"Action ROI | t={t_sec:4.1f}s / {len(ball_df)/FPS_VIDEO:.1f}s "
+            f"(Clip {ball_now['clip_id']}) | Nearest Tromso: P{closest_pid} "
+            f"({ball_now['closest_player_dist_px']:.0f}px)"
         )
     else:
         hud = (
@@ -801,6 +809,183 @@ def generate_raw_salient_videos(
             aid = entry.get("action_id")
             if aid in generated:
                 entry.setdefault("files", {})["raw_mp4"] = generated[aid]
+        with open(catalog_path, "w", encoding="utf-8") as f:
+            json.dump(catalog, f, indent=4)
+
+    return generated
+
+
+def compute_smooth_roi_boxes(
+    ball_df: pd.DataFrame,
+    players_df: pd.DataFrame,
+    roi_w: int = 1600,
+    roi_h: int = 720,
+    smooth_sigma: float = 18.0,
+) -> List[Tuple[int, int, int, int]]:
+    """
+    Calcola la sequenza fluida di finestre di ritaglio dinamiche (Dynamic Action ROI)
+    combinando posizione della palla (peso 0.75) e baricentro dei giocatori vicini entro 850px (peso 0.25),
+    con smoothing gaussiano temporale e vincolo morbido di inclusione della palla.
+    """
+    n_frames = len(ball_df)
+    bx = ball_df["ball_x_px"].values.astype(float)
+    by = ball_df["ball_y_px"].values.astype(float)
+
+    near = players_df[players_df["dist_to_ball_px"] <= 850.0] if not players_df.empty else players_df
+    mean_u = near.groupby("frame_idx")["u_px"].mean() if not near.empty else pd.Series(dtype=float)
+    mean_v = near.groupby("frame_idx")["v_px"].mean() if not near.empty else pd.Series(dtype=float)
+
+    target_cx = np.empty(n_frames, dtype=float)
+    target_cy = np.empty(n_frames, dtype=float)
+    for i in range(n_frames):
+        if i in mean_u.index:
+            target_cx[i] = 0.75 * bx[i] + 0.25 * float(mean_u.loc[i])
+            target_cy[i] = 0.75 * by[i] + 0.25 * float(mean_v.loc[i])
+        else:
+            target_cx[i] = bx[i]
+            target_cy[i] = by[i]
+
+    cx = gaussian_filter1d(target_cx, sigma=smooth_sigma, mode="nearest")
+    cy = gaussian_filter1d(target_cy, sigma=smooth_sigma, mode="nearest")
+
+    # Vincolo morbido per mantenere sempre visibile la palla entro margini di sicurezza
+    margin_x = 180.0
+    margin_y = 120.0
+    half_w = roi_w / 2.0
+    half_h = roi_h / 2.0
+    for i in range(n_frames):
+        cx[i] = np.clip(cx[i], bx[i] - (half_w - margin_x), bx[i] + (half_w - margin_x))
+        cy[i] = np.clip(cy[i], by[i] - (half_h - margin_y), by[i] + (half_h - margin_y))
+
+    cx = gaussian_filter1d(cx, sigma=3.0, mode="nearest")
+    cy = gaussian_filter1d(cy, sigma=3.0, mode="nearest")
+
+    boxes: List[Tuple[int, int, int, int]] = []
+    for i in range(n_frames):
+        x1 = int(round(np.clip(cx[i] - half_w, 0.0, float(VIDEO_WIDTH_PX - roi_w))))
+        y1 = int(round(np.clip(cy[i] - half_h, 0.0, float(VIDEO_HEIGHT_PX - roi_h))))
+        boxes.append((x1, y1, x1 + roi_w, y1 + roi_h))
+    return boxes
+
+
+def _stream_encode_roi_pair(
+    clip_specs: List[Tuple[str, int]],
+    ball_df: pd.DataFrame,
+    players_df: pd.DataFrame,
+    projector: PitchProjector,
+    action_meta: Dict[str, Any],
+    roi_boxes: List[Tuple[int, int, int, int]],
+    out_roi_raw_mp4: str,
+    out_roi_marks_mp4: str,
+) -> None:
+    """
+    Codifica in un singolo passaggio streaming sui frame .h264 entrambi i video accoppiati:
+    - *_roi_raw.mp4 (Dynamic Action ROI senza marks)
+    - *_roi_marks.mp4 (identica ROI con Visual Prompting congiunto palla + giocatori, HUD neutro)
+    """
+    proc_raw = _open_ffmpeg_writer(out_roi_raw_mp4, crf=24)
+    proc_marks = _open_ffmpeg_writer(out_roi_marks_mp4, crf=24)
+    global_idx = 0
+    try:
+        for v_path, n_expected in clip_specs:
+            cap = cv2.VideoCapture(v_path)
+            local_i = 0
+            while local_i < n_expected and cap.isOpened():
+                ret, raw_frame = cap.read()
+                if not ret:
+                    break
+                bbox = roi_boxes[min(global_idx, len(roi_boxes) - 1)]
+                x1, y1, x2, y2 = bbox
+
+                crop_raw = cv2.resize(raw_frame[y1:y2, x1:x2], VIDEO_OUT_SIZE, interpolation=cv2.INTER_LINEAR)
+                if proc_raw.stdin is not None:
+                    proc_raw.stdin.write(crop_raw.tobytes())
+
+                crop_marks = _render_joint_overlay(
+                    raw_frame=raw_frame,
+                    frame_idx=global_idx,
+                    ball_df=ball_df,
+                    players_df=players_df,
+                    projector=projector,
+                    action_meta=action_meta,
+                    trail_len=TRAIL_FRAMES_VIDEO,
+                    crop_bbox=bbox,
+                    target_size=VIDEO_OUT_SIZE,
+                    neutral_hud=True,
+                )
+                if proc_marks.stdin is not None:
+                    proc_marks.stdin.write(crop_marks.tobytes())
+
+                local_i += 1
+                global_idx += 1
+            cap.release()
+    finally:
+        if proc_raw.stdin is not None and not proc_raw.stdin.closed:
+            proc_raw.stdin.close()
+        if proc_marks.stdin is not None and not proc_marks.stdin.closed:
+            proc_marks.stdin.close()
+
+    _close_ffmpeg_writer(proc_raw)
+    _close_ffmpeg_writer(proc_marks)
+
+
+def generate_ablation_roi_videos(
+    repo_root: str,
+    raw_dir: str,
+    action_ids: Optional[List[str]] = None,
+) -> Dict[str, Dict[str, str]]:
+    """
+    Genera per ciascuna azione saliente la coppia di video con Dynamic Action ROI:
+    Test 2 (*_roi_raw.mp4) e Test 3 (*_roi_marks.mp4), leggendo le traiettorie
+    gia' sincronizzate dai CSV in data/salient_actions/.
+    """
+    pano_dir = os.path.join(raw_dir, "pano")
+    track_dir = os.path.join(raw_dir, "Balltrack", "track")
+    data_out_dir = os.path.join(repo_root, "data", "salient_actions")
+    res_out_dir = os.path.join(repo_root, "results", "salient_actions")
+    os.makedirs(res_out_dir, exist_ok=True)
+
+    projector = PitchProjector()
+    selected = [
+        a for a in SALIENT_ACTIONS_5
+        if action_ids is None or a["action_id"] in action_ids
+    ]
+
+    generated: Dict[str, Dict[str, str]] = {}
+    for meta in selected:
+        aid = meta["action_id"]
+        ball_csv = os.path.join(data_out_dir, f"{aid}_ball_25fps.csv")
+        players_csv = os.path.join(data_out_dir, f"{aid}_players_25fps.csv")
+        if not os.path.exists(ball_csv) or not os.path.exists(players_csv):
+            raise FileNotFoundError(
+                f"CSV sincronizzati mancanti per {aid}. Eseguire prima 'python run_salient_mapping.py --skip-video'."
+            )
+
+        ball_df = pd.read_csv(ball_csv)
+        players_df = pd.read_csv(players_csv)
+        clip_specs, _ = _build_ball_sequence(meta["start_clip"], meta["end_clip"], pano_dir, track_dir)
+        roi_boxes = compute_smooth_roi_boxes(ball_df, players_df)
+
+        out_raw = os.path.join(res_out_dir, f"{aid}_roi_raw.mp4")
+        out_marks = os.path.join(res_out_dir, f"{aid}_roi_marks.mp4")
+        print(f"[Ablation ROI] Codifica dual-stream {aid} ({len(ball_df)} frame)...")
+        _stream_encode_roi_pair(
+            clip_specs, ball_df, players_df, projector, meta, roi_boxes, out_raw, out_marks
+        )
+
+        rel_raw = os.path.relpath(out_raw, repo_root).replace("\\", "/")
+        rel_marks = os.path.relpath(out_marks, repo_root).replace("\\", "/")
+        generated[aid] = {"roi_raw_mp4": rel_raw, "roi_marks_mp4": rel_marks}
+        print(f"  -> {rel_raw} | {rel_marks}")
+
+    catalog_path = os.path.join(data_out_dir, "salient_actions_catalog.json")
+    if os.path.exists(catalog_path):
+        with open(catalog_path, "r", encoding="utf-8") as f:
+            catalog = json.load(f)
+        for entry in catalog.get("actions", []):
+            aid = entry.get("action_id")
+            if aid in generated:
+                entry.setdefault("files", {}).update(generated[aid])
         with open(catalog_path, "w", encoding="utf-8") as f:
             json.dump(catalog, f, indent=4)
 

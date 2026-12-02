@@ -14,6 +14,7 @@ import os
 from src.salient_actions import (
     SALIENT_ACTIONS_5,
     extract_and_map_salient_actions,
+    generate_ablation_roi_videos,
     generate_raw_salient_videos,
 )
 
@@ -52,6 +53,11 @@ def main() -> None:
         action="store_true",
         help="Genera anche i video continui puliti (*_raw.mp4) oltre a quelli annotati",
     )
+    parser.add_argument(
+        "--ablation-roi-only",
+        action="store_true",
+        help="Genera la coppia di video con Dynamic Action ROI (*_roi_raw.mp4 e *_roi_marks.mp4)",
+    )
     args = parser.parse_args()
 
     valid_ids = {a["action_id"] for a in SALIENT_ACTIONS_5}
@@ -62,6 +68,19 @@ def main() -> None:
         unknown = [s for s in selected_ids if s not in valid_ids]
         if unknown:
             raise ValueError(f"Action ID non validi: {unknown}. Validi: {sorted(valid_ids)}")
+
+    if args.ablation_roi_only:
+        generated_ab = generate_ablation_roi_videos(
+            repo_root=repo_root,
+            raw_dir=args.raw_dir,
+            action_ids=selected_ids,
+        )
+        print("\n================================================================================")
+        print(f"COPPIE VIDEO ABLATION ROI GENERATE ({len(generated_ab)}):")
+        for aid, paths in generated_ab.items():
+            print(f"  - {aid}: {paths['roi_raw_mp4']} | {paths['roi_marks_mp4']}")
+        print("================================================================================")
+        return
 
     if args.raw_videos_only:
         generated = generate_raw_salient_videos(
