@@ -1,0 +1,50 @@
+{
+    "model": "Qwen/Qwen3-VL-8B-Instruct",
+    "detector": "yolo11m.pt",
+    "comparison_4way": [
+        {
+            "Condition": "Test 1: Panorama Raw (No Marks)",
+            "Macro_Accuracy_Pct": 0.0,
+            "Windows": 34,
+            "Stoppage_Pct": 52.9,
+            "Dribbling_Pct": 8.8,
+            "Tactical_Rich_Events": 2,
+            "Top_Activity": "Ball_Out_or_Stoppage"
+        },
+        {
+            "Condition": "Test 2: Dynamic ROI (No Marks)",
+            "Macro_Accuracy_Pct": 20.0,
+            "Windows": 34,
+            "Stoppage_Pct": 0.0,
+            "Dribbling_Pct": 58.8,
+            "Tactical_Rich_Events": 5,
+            "Top_Activity": "Dribbling_or_Carry"
+        },
+        {
+            "Condition": "Test 3: Dynamic ROI + Asymmetric Trails",
+            "Macro_Accuracy_Pct": 20.0,
+            "Windows": 34,
+            "Stoppage_Pct": 0.0,
+            "Dribbling_Pct": 73.5,
+            "Tactical_Rich_Events": 8,
+            "Top_Activity": "Dribbling_or_Carry"
+        },
+        {
+            "Condition": "Test 4: Dynamic ROI + Balanced YOLO BBoxes",
+            "Macro_Accuracy_Pct": 20.0,
+            "Windows": 34,
+            "Stoppage_Pct": 0.0,
+            "Dribbling_Pct": 0.0,
+            "Tactical_Rich_Events": 34,
+            "Top_Activity": "Tackle_or_Duel"
+        }
+    ],
+    "exp4_balanced": {
+        "accuracy_pct": 20.0,
+        "activity_distribution": {
+            "Tackle_or_Duel": 15,
+            "Set_Piece_Preparation": 14,
+            "Defensive_Clearance": 5
+        }
+    }
+}
