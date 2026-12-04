@@ -1,0 +1,300 @@
+<?xml version='1.0' encoding='utf-8'?>
+<log xes.version="1.0" xes.features="nested-attributes" openxes.version="1.0RC7">
+  <extension name="Concept" prefix="concept" uri="http://www.xes-standard.org/concept.xesext" />
+  <extension name="Time" prefix="time" uri="http://www.xes-standard.org/time.xesext" />
+  <extension name="Lifecycle" prefix="lifecycle" uri="http://www.xes-standard.org/lifecycle.xesext" />
+  <global scope="trace">
+    <string key="concept:name" value="DEFAULT" />
+  </global>
+  <global scope="event">
+    <string key="concept:name" value="DEFAULT" />
+    <date key="time:timestamp" value="2013-11-28T19:00:00.000+00:00" />
+  </global>
+  <trace>
+    <string key="concept:name" value="action_01_defensive_pressure_clearance" />
+    <event>
+      <string key="concept:name" value="Tackle_or_Duel" />
+      <date key="time:timestamp" value="2013-11-28T19:07:03.000+00:00" />
+      <string key="lifecycle:transition" value="complete" />
+      <string key="vlm:original_activity" value="Tackle_or_Duel" />
+      <string key="dk:rule_id" value="DK-NONE" />
+      <boolean key="dk:verified" value="false" />
+    </event>
+    <event>
+      <string key="concept:name" value="Tackle_or_Duel" />
+      <date key="time:timestamp" value="2013-11-28T19:07:09.000+00:00" />
+      <string key="lifecycle:transition" value="complete" />
+      <string key="vlm:original_activity" value="Tackle_or_Duel" />
+      <string key="dk:rule_id" value="DK-NONE" />
+      <boolean key="dk:verified" value="false" />
+    </event>
+    <event>
+      <string key="concept:name" value="Tackle_or_Duel" />
+      <date key="time:timestamp" value="2013-11-28T19:07:15.000+00:00" />
+      <string key="lifecycle:transition" value="complete" />
+      <string key="vlm:original_activity" value="Tackle_or_Duel" />
+      <string key="dk:rule_id" value="DK-NONE" />
+      <boolean key="dk:verified" value="false" />
+    </event>
+    <event>
+      <string key="concept:name" value="Tackle_or_Duel" />
+      <date key="time:timestamp" value="2013-11-28T19:07:21.000+00:00" />
+      <string key="lifecycle:transition" value="complete" />
+      <string key="vlm:original_activity" value="Set_Piece_Preparation" />
+      <string key="dk:rule_id" value="DK-W6" />
+      <boolean key="dk:verified" value="true" />
+    </event>
+    <event>
+      <string key="concept:name" value="Defensive_Clearance" />
+      <date key="time:timestamp" value="2013-11-28T19:07:27.000+00:00" />
+      <string key="lifecycle:transition" value="complete" />
+      <string key="vlm:original_activity" value="Dribbling_or_Carry" />
+      <string key="dk:rule_id" value="DK-W3" />
+      <boolean key="dk:verified" value="true" />
+    </event>
+    <event>
+      <string key="concept:name" value="Tackle_or_Duel" />
+      <date key="time:timestamp" value="2013-11-28T19:07:33.000+00:00" />
+      <string key="lifecycle:transition" value="complete" />
+      <string key="vlm:original_activity" value="Tackle_or_Duel" />
+      <string key="dk:rule_id" value="DK-NONE" />
+      <boolean key="dk:verified" value="false" />
+    </event>
+  </trace>
+  <trace>
+    <string key="concept:name" value="action_02_midfield_duels_contrasti" />
+    <event>
+      <string key="concept:name" value="Tackle_or_Duel" />
+      <date key="time:timestamp" value="2013-11-28T19:11:30.000+00:00" />
+      <string key="lifecycle:transition" value="complete" />
+      <string key="vlm:original_activity" value="Tackle_or_Duel" />
+      <string key="dk:rule_id" value="DK-NONE" />
+      <boolean key="dk:verified" value="false" />
+    </event>
+    <event>
+      <string key="concept:name" value="Dribbling_or_Carry" />
+      <date key="time:timestamp" value="2013-11-28T19:11:36.000+00:00" />
+      <string key="lifecycle:transition" value="complete" />
+      <string key="vlm:original_activity" value="Dribbling_or_Carry" />
+      <string key="dk:rule_id" value="DK-NONE" />
+      <boolean key="dk:verified" value="false" />
+    </event>
+    <event>
+      <string key="concept:name" value="Tackle_or_Duel" />
+      <date key="time:timestamp" value="2013-11-28T19:11:42.000+00:00" />
+      <string key="lifecycle:transition" value="complete" />
+      <string key="vlm:original_activity" value="Tackle_or_Duel" />
+      <string key="dk:rule_id" value="DK-NONE" />
+      <boolean key="dk:verified" value="false" />
+    </event>
+    <event>
+      <string key="concept:name" value="Pass" />
+      <date key="time:timestamp" value="2013-11-28T19:11:48.000+00:00" />
+      <string key="lifecycle:transition" value="complete" />
+      <string key="vlm:original_activity" value="Set_Piece_Preparation" />
+      <string key="dk:rule_id" value="DK-W5" />
+      <boolean key="dk:verified" value="true" />
+    </event>
+    <event>
+      <string key="concept:name" value="Long_Pass" />
+      <date key="time:timestamp" value="2013-11-28T19:11:54.000+00:00" />
+      <string key="lifecycle:transition" value="complete" />
+      <string key="vlm:original_activity" value="Dribbling_or_Carry" />
+      <string key="dk:rule_id" value="DK-W2" />
+      <boolean key="dk:verified" value="true" />
+    </event>
+    <event>
+      <string key="concept:name" value="Pass" />
+      <date key="time:timestamp" value="2013-11-28T19:12:00.000+00:00" />
+      <string key="lifecycle:transition" value="complete" />
+      <string key="vlm:original_activity" value="Pass" />
+      <string key="dk:rule_id" value="DK-NONE" />
+      <boolean key="dk:verified" value="false" />
+    </event>
+  </trace>
+  <trace>
+    <string key="concept:name" value="action_03_defensive_corner_scramble" />
+    <event>
+      <string key="concept:name" value="Set_Piece_Preparation" />
+      <date key="time:timestamp" value="2013-11-28T19:13:48.000+00:00" />
+      <string key="lifecycle:transition" value="complete" />
+      <string key="vlm:original_activity" value="Set_Piece_Preparation" />
+      <string key="dk:rule_id" value="DK-NONE" />
+      <boolean key="dk:verified" value="false" />
+    </event>
+    <event>
+      <string key="concept:name" value="Set_Piece_Preparation" />
+      <date key="time:timestamp" value="2013-11-28T19:13:54.000+00:00" />
+      <string key="lifecycle:transition" value="complete" />
+      <string key="vlm:original_activity" value="Set_Piece_Preparation" />
+      <string key="dk:rule_id" value="DK-NONE" />
+      <boolean key="dk:verified" value="false" />
+    </event>
+    <event>
+      <string key="concept:name" value="Set_Piece_Preparation" />
+      <date key="time:timestamp" value="2013-11-28T19:14:00.000+00:00" />
+      <string key="lifecycle:transition" value="complete" />
+      <string key="vlm:original_activity" value="Set_Piece_Preparation" />
+      <string key="dk:rule_id" value="DK-NONE" />
+      <boolean key="dk:verified" value="false" />
+    </event>
+    <event>
+      <string key="concept:name" value="Corner_Kick" />
+      <date key="time:timestamp" value="2013-11-28T19:14:06.000+00:00" />
+      <string key="lifecycle:transition" value="complete" />
+      <string key="vlm:original_activity" value="Defensive_Clearance" />
+      <string key="dk:rule_id" value="DK-W1" />
+      <boolean key="dk:verified" value="true" />
+    </event>
+    <event>
+      <string key="concept:name" value="Defensive_Clearance" />
+      <date key="time:timestamp" value="2013-11-28T19:14:12.000+00:00" />
+      <string key="lifecycle:transition" value="complete" />
+      <string key="vlm:original_activity" value="Defensive_Clearance" />
+      <string key="dk:rule_id" value="DK-NONE" />
+      <boolean key="dk:verified" value="false" />
+    </event>
+    <event>
+      <string key="concept:name" value="Defensive_Clearance" />
+      <date key="time:timestamp" value="2013-11-28T19:14:18.000+00:00" />
+      <string key="lifecycle:transition" value="complete" />
+      <string key="vlm:original_activity" value="Defensive_Clearance" />
+      <string key="dk:rule_id" value="DK-NONE" />
+      <boolean key="dk:verified" value="false" />
+    </event>
+  </trace>
+  <trace>
+    <string key="concept:name" value="action_04_box_to_box_counterattack" />
+    <event>
+      <string key="concept:name" value="Pass" />
+      <date key="time:timestamp" value="2013-11-28T19:30:42.000+00:00" />
+      <string key="lifecycle:transition" value="complete" />
+      <string key="vlm:original_activity" value="Pass" />
+      <string key="dk:rule_id" value="DK-NONE" />
+      <boolean key="dk:verified" value="false" />
+    </event>
+    <event>
+      <string key="concept:name" value="Dribbling_or_Carry" />
+      <date key="time:timestamp" value="2013-11-28T19:30:48.000+00:00" />
+      <string key="lifecycle:transition" value="complete" />
+      <string key="vlm:original_activity" value="Dribbling_or_Carry" />
+      <string key="dk:rule_id" value="DK-NONE" />
+      <boolean key="dk:verified" value="false" />
+    </event>
+    <event>
+      <string key="concept:name" value="Cross_into_Box" />
+      <date key="time:timestamp" value="2013-11-28T19:30:54.000+00:00" />
+      <string key="lifecycle:transition" value="complete" />
+      <string key="vlm:original_activity" value="Cross_into_Box" />
+      <string key="dk:rule_id" value="DK-NONE" />
+      <boolean key="dk:verified" value="false" />
+    </event>
+    <event>
+      <string key="concept:name" value="Pass" />
+      <date key="time:timestamp" value="2013-11-28T19:31:00.000+00:00" />
+      <string key="lifecycle:transition" value="complete" />
+      <string key="vlm:original_activity" value="Pass" />
+      <string key="dk:rule_id" value="DK-NONE" />
+      <boolean key="dk:verified" value="false" />
+    </event>
+    <event>
+      <string key="concept:name" value="Counterattack_Sprint" />
+      <date key="time:timestamp" value="2013-11-28T19:31:06.000+00:00" />
+      <string key="lifecycle:transition" value="complete" />
+      <string key="vlm:original_activity" value="Defensive_Clearance" />
+      <string key="dk:rule_id" value="DK-W4" />
+      <boolean key="dk:verified" value="true" />
+    </event>
+    <event>
+      <string key="concept:name" value="Defensive_Clearance" />
+      <date key="time:timestamp" value="2013-11-28T19:31:12.000+00:00" />
+      <string key="lifecycle:transition" value="complete" />
+      <string key="vlm:original_activity" value="Defensive_Clearance" />
+      <string key="dk:rule_id" value="DK-NONE" />
+      <boolean key="dk:verified" value="false" />
+    </event>
+    <event>
+      <string key="concept:name" value="Set_Piece_Preparation" />
+      <date key="time:timestamp" value="2013-11-28T19:31:18.000+00:00" />
+      <string key="lifecycle:transition" value="complete" />
+      <string key="vlm:original_activity" value="Set_Piece_Preparation" />
+      <string key="dk:rule_id" value="DK-NONE" />
+      <boolean key="dk:verified" value="false" />
+    </event>
+    <event>
+      <string key="concept:name" value="Set_Piece_Preparation" />
+      <date key="time:timestamp" value="2013-11-28T19:31:24.000+00:00" />
+      <string key="lifecycle:transition" value="complete" />
+      <string key="vlm:original_activity" value="Set_Piece_Preparation" />
+      <string key="dk:rule_id" value="DK-NONE" />
+      <boolean key="dk:verified" value="false" />
+    </event>
+  </trace>
+  <trace>
+    <string key="concept:name" value="action_05_offensive_corner_goal_chance" />
+    <event>
+      <string key="concept:name" value="Set_Piece_Preparation" />
+      <date key="time:timestamp" value="2013-11-28T19:39:54.000+00:00" />
+      <string key="lifecycle:transition" value="complete" />
+      <string key="vlm:original_activity" value="Set_Piece_Preparation" />
+      <string key="dk:rule_id" value="DK-NONE" />
+      <boolean key="dk:verified" value="false" />
+    </event>
+    <event>
+      <string key="concept:name" value="Set_Piece_Preparation" />
+      <date key="time:timestamp" value="2013-11-28T19:40:00.000+00:00" />
+      <string key="lifecycle:transition" value="complete" />
+      <string key="vlm:original_activity" value="Set_Piece_Preparation" />
+      <string key="dk:rule_id" value="DK-NONE" />
+      <boolean key="dk:verified" value="false" />
+    </event>
+    <event>
+      <string key="concept:name" value="Set_Piece_Preparation" />
+      <date key="time:timestamp" value="2013-11-28T19:40:06.000+00:00" />
+      <string key="lifecycle:transition" value="complete" />
+      <string key="vlm:original_activity" value="Set_Piece_Preparation" />
+      <string key="dk:rule_id" value="DK-NONE" />
+      <boolean key="dk:verified" value="false" />
+    </event>
+    <event>
+      <string key="concept:name" value="Set_Piece_Preparation" />
+      <date key="time:timestamp" value="2013-11-28T19:40:12.000+00:00" />
+      <string key="lifecycle:transition" value="complete" />
+      <string key="vlm:original_activity" value="Set_Piece_Preparation" />
+      <string key="dk:rule_id" value="DK-NONE" />
+      <boolean key="dk:verified" value="false" />
+    </event>
+    <event>
+      <string key="concept:name" value="Corner_Kick" />
+      <date key="time:timestamp" value="2013-11-28T19:40:18.000+00:00" />
+      <string key="lifecycle:transition" value="complete" />
+      <string key="vlm:original_activity" value="Set_Piece_Preparation" />
+      <string key="dk:rule_id" value="DK-W1" />
+      <boolean key="dk:verified" value="true" />
+    </event>
+    <event>
+      <string key="concept:name" value="Shot_or_Goal_Chance" />
+      <date key="time:timestamp" value="2013-11-28T19:40:24.000+00:00" />
+      <string key="lifecycle:transition" value="complete" />
+      <string key="vlm:original_activity" value="Dribbling_or_Carry" />
+      <string key="dk:rule_id" value="DK-W2" />
+      <boolean key="dk:verified" value="true" />
+    </event>
+    <event>
+      <string key="concept:name" value="Tackle_or_Duel" />
+      <date key="time:timestamp" value="2013-11-28T19:40:30.000+00:00" />
+      <string key="lifecycle:transition" value="complete" />
+      <string key="vlm:original_activity" value="Tackle_or_Duel" />
+      <string key="dk:rule_id" value="DK-NONE" />
+      <boolean key="dk:verified" value="false" />
+    </event>
+    <event>
+      <string key="concept:name" value="Set_Piece_Preparation" />
+      <date key="time:timestamp" value="2013-11-28T19:40:36.000+00:00" />
+      <string key="lifecycle:transition" value="complete" />
+      <string key="vlm:original_activity" value="Set_Piece_Preparation" />
+      <string key="dk:rule_id" value="DK-NONE" />
+      <boolean key="dk:verified" value="false" />
+    </event>
+  </trace>
+</log>

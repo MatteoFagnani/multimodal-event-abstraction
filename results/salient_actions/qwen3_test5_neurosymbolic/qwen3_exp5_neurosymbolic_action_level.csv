@@ -1,0 +1,62 @@
+condition,action_id,duration_s,expected_category,qwen3_predicted_category,exact_match,free_description,classification_reasoning,latency_free_s,latency_class_s,vlm_original_category,dk_rule_id,dk_changed,dk_reasoning
+Test_5_NeuroSymbolic,action_01_defensive_pressure_clearance,36.0,Defensive_Action,Defensive_Action,True,"**Tactical Analysis: Tromso IL (TIL) Defensive & Counter-Attacking Sequence (0:00–0:34)**
+
+**0:00–0:03 — Defensive Transition & Ball Recovery (TIL DEFENDING RIGHT PBOX)**
+- **Zone:** RIGHT_HALF (TIL defending, TOT attacking)
+- **Ball State:** STATIONARY → MOVING (0.03px/2s)
+- **Contest:** CONTESTED (TIL vs TOT)
+- **Observation:** The ball is initially stationary near the right half of the pitch, contested by both teams. TIL players (CYAN) are positioned to intercept or regain possession. TOT players (YELLOW) press forward, but TIL maintains compact defensive shape. The ball begins to move slowly toward the right flank, indicating a potential TOT build-up or lateral pass.
+
+**0:03–0:09 — TIL Regains Possession & Initiates Transition (TIL DEFENDING RIGHT PBOX)**
+- **Zone:** RIGHT_HALF → RIGHT_PENALTY_BOX
+- **Ball State:** MOVING (103px/2s)
+- **Contest:** CONTESTED → OPEN (TIL reg","Tromso IL (TIL) is defending their RIGHT goal as Tottenham (TOT) attacks in the RIGHT_HALF and RIGHT_PENALTY_BOX, with the ball moving toward the goal area. The sequence shows TIL players actively contesting and attempting to clear the ball, indicating a defensive effort to prevent a goal. The ball’s trajectory and player positioning suggest a sustained defensive action rather than a corner kick or counterattack. The minimap confirms the ball is near TIL’s goal, and the zone labels indicate TIL is defending. This fits the definition of a defensive action where TIL is trying to block or clear a threat.
+
+Category: Defensive_Action",19.75,11.25,Defensive_Action,DK-NONE,False,VLM macro prediction satisfies spatial and kinematic constraints.
+Test_5_NeuroSymbolic,action_02_midfield_duels_contrasti,36.0,High_Intensity_Duels,High_Intensity_Duels,True,"**Tactical Analysis: Tromso IL (TIL) vs Tottenham Hotspur (TOT) – Match Segment (0.0s–37.0s)**
+
+**Team Identification & Sensor Context:**
+- **Tromso IL (TIL)**: Cyan bounding boxes, red/white striped kits, defending the RIGHT goal (TIL’s own goal), attacking the LEFT goal (TOT’s goal).
+- **Tottenham Hotspur (TOT)**: Yellow bounding boxes, dark/black kits, defending the LEFT goal, attacking the RIGHT goal.
+- **Ball**: Red/orange circle; motion indicated by orange arrow (or “BALL_STILL” if stationary ≤18px).
+- **Minimap**: RIGHT goal = TIL GOAL (TIL defends), LEFT goal = TOT GOAL (TIL attacks).
+
+---
+
+**Chronological Breakdown:**
+
+**0.0s – 12.0s: Midfield Contention & Ball Circulation**
+- **Zone**: MIDFIELD (central pitch area).
+- **Ball State**: MOVING (speed fluctuates from 300–500px/2s), contested by both teams.
+- **Tactical Flow**: 
+  - TIL players (CYAN) are positioned","Tromso IL (TIL) is defending their RIGHT goal while Tottenham (TOT) attacks in the RIGHT_HALF, as shown by the ball moving toward the right flank and TIL players positioning to intercept or clear. The play involves active defensive efforts by TIL to counter TOT’s attack without a corner kick or sustained box siege, fitting a defensive action scenario.  
+Category: Defensive_Action",19.77,7.55,Defensive_Action,DK-M3,True,"Spatial constraint rejected Defensive_Action: mid_frac=0.71, RBOX_frac=0.016, median_x=55.6m, hi_frac=0.26, contest=0.25, duels=2."
+Test_5_NeuroSymbolic,action_03_defensive_corner_scramble,36.0,Corner_Kick_Defensive_Scramble,Corner_Kick_Defensive_Scramble,True,"The clip begins with Tromso IL (TIL) defending their right goal (RIGHT_CORNER zone), as indicated by the top telemetry. The ball is stationary, and the players are positioned in a defensive setup near the corner flag. TIL players (CYAN boxes) are clustered near the penalty box, while Tottenham Hotspur (TOT, YELLOW boxes) players are spread out, likely preparing to contest the ball or receive a pass.
+
+At 0:00, the ball is stationary near the corner, and the contest is marked as “TIL” — meaning Tromso IL has possession or control of the ball at this moment. The TIL players are positioned to either clear the ball or set up a defensive structure. As the clip progresses, the ball remains stationary for several seconds, with TIL players maintaining their defensive shape.
+
+At 0:15, the ball is still stationary, but the contest shifts to “TIL vs TOT,” indicating that both teams are now contesting the ball. TIL players are positioned to intercept or clear, while TOT players are pressing forward, likely attempting to win possession.
+
+At 0:20, the ball begins to move, and the zone changes to “RIGHT_PENALTY_BOX (Tromso Def","Tromso IL (TIL) is defending their RIGHT goal (RIGHT_PENALTY_BOX) as Tottenham (TOT) attacks with the ball moving into the box, creating a contested situation. The ball transitions from stationary at the corner to moving into the penalty area, indicating a defensive scramble to clear or block the threat. This aligns with a Corner_Kick_Defensive_Scramble as Tottenham takes the corner kick, and Tromso defends inside their penalty box.
+
+Category: Corner_Kick_Defensive_Scramble",19.78,9.5,Corner_Kick_Defensive_Scramble,DK-NONE,False,VLM corner polarity consistent with pitch coordinates.
+Test_5_NeuroSymbolic,action_04_box_to_box_counterattack,48.0,Counterattack_Goal_Threat,Counterattack_Goal_Threat,True,"The clip begins with Tromso IL (TIL) defending their right goal (RIGHT_PENALTY_BOX), as indicated by the zone label and the minimap. The ball is initially stationary near the left flank, and TIL players are positioned to defend against Tottenham Hotspur (TOT)’s attack on the left side of the field. The ball is contested, with TIL players actively marking TOT attackers.
+
+As the play progresses, the ball moves into midfield, and TIL transitions into a more defensive posture, maintaining a compact shape to counter TOT’s possession. The ball is frequently contested, with both teams vying for control in the central areas. TIL players are seen pressing and intercepting, while TOT attempts to build attacks through the middle and wide areas.
+
+At around 0:29, the ball is moved into the right penalty box, where TIL is now defending. TIL players are positioned to block potential shots or clearances, while TOT players attempt to create scoring opportunities. The ball remains contested, with TIL players maintaining their defensive shape and applying pressure.
+
+The clip ends with the ball still in the right penalty box, with TIL players actively defending against TOT’s attacks. The play is fast-paced, with both teams engaging","Tromso IL (TIL) is defending their RIGHT goal (RIGHT_PENALTY_BOX) while Tottenham (TOT) attacks. The ball moves from the LEFT_HALF into the MIDFIELD and then into the RIGHT_PENALTY_BOX, where TIL players are actively contesting and attempting to clear the threat. This sequence shows a sustained defensive effort to neutralize an attacking play directed at TIL’s goal, fitting the definition of a defensive action under pressure.
+
+Category: Defensive_Action",19.82,8.96,Defensive_Action,DK-M2,True,"Box-to-box transition: visits LBOX (121f) and RBOX (394f), range=103.6m, max_dx_20s=100.0m, sprint_frac=0.43."
+Test_5_NeuroSymbolic,action_05_offensive_corner_goal_chance,45.0,Corner_Kick_Offensive_Goal_Chance,Corner_Kick_Offensive_Goal_Chance,True,"**Tactical Analysis: Tromso IL (TIL) vs Tottenham Hotspur (TOT) – Left Half (TIL Attacking)**
+
+**0.0s – 25.4s: Defensive Organization & Ball Containment (TIL Defending Right Goal, Attacking Left)**  
+- The match begins with Tromso IL (TIL) in possession of the ball, positioned in the **LEFT_HALF** of the pitch, attacking Tottenham’s goal (TIL’s left side).  
+- The ball is **STATIONARY** for the first 25 seconds, with minimal movement (≤ 3px/2s), indicating a period of control or buildup by TIL.  
+- TIL players (CYAN boxes) are tightly organized in a compact defensive shape near the left touchline, with a few players positioned to cover the penalty box area.  
+- Tottenham (TOT, YELLOW boxes) are in a high defensive line, pressing aggressively to prevent TIL from advancing.  
+- The ball remains near the left corner area, suggesting TIL is either preparing for a set piece or attempting to maintain possession under pressure.  
+- **Tactical Note**: TIL is maintaining a low-risk, possession-based approach, using the stationary ball to organize their attack","Tromso IL (TIL) is defending the RIGHT goal while Tottenham (TOT) attacks the LEFT goal. The ball is stationary in the LEFT_HALF, and TIL players are positioned to defend the left flank. At 0:29, the ball is moved into the LEFT_CORNER by Tottenham, initiating a corner kick. The subsequent play involves TIL defending inside the LEFT_PENALTY_BOX, which is a corner kick scenario from the attacking team’s perspective. Since TIL is defending the corner kick and the ball is moved into the penalty box, this fits the definition of a corner kick defensive scramble from TIL’s perspective.
+
+Category: Corner_Kick_Defensive_Scramble",19.81,11.92,Corner_Kick_Defensive_Scramble,DK-M1,True,"IFAB Law 17 orientation correction: median_x=11.0m (<52.5m, TIL attacking left goal) with LBOX=334f > RBOX=0f."

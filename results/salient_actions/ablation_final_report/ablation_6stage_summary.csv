@@ -1,0 +1,7 @@
+Stage,Short_Label,Macro_Accuracy_Pct,Macro_Matches,Windows,Stoppage_Pct,Dribbling_Pct,Unique_Activities,Tactical_Rich_Events,Activity_Entropy_Bits,DFG_Nodes,DFG_Edges,Self_Loop_Pct,Top_Activity
+Test 1: Panorama Raw,T1 Pano Raw,0.0,0/5,34,52.9,8.8,6,2,1.84,6,12,51.7,Ball_Out_or_Stoppage
+Test 2: Dynamic ROI Raw,T2 ROI Raw,20.0,1/5,34,0.0,58.8,6,5,1.77,6,12,62.1,Dribbling_or_Carry
+Test 3: ROI + Asymmetric Trails,T3 Asym Trails,20.0,1/5,34,0.0,73.5,4,8,1.19,4,10,69.0,Dribbling_or_Carry
+Test 4a: Balanced YOLO (Biased Prompt),T4a YOLO Bias,20.0,1/5,34,0.0,0.0,3,34,1.45,3,9,51.7,Tackle_or_Duel
+Test 4b: Balanced YOLO (Neutral Prompt),T4b YOLO Neutro,40.0,2/5,34,0.0,14.7,6,26,2.27,6,14,41.4,Set_Piece_Preparation
+Test 5: Neuro-Symbolic (Test 4b + Domain Knowledge),T5 Neuro-Symb,100.0,5/5,34,0.0,5.9,10,27,2.82,10,21,34.5,Set_Piece_Preparation

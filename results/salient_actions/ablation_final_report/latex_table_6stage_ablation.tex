@@ -1,0 +1,20 @@
+\begin{table}[htbp]
+\centering
+\caption{Ablation study in 6 stadi su azioni salienti continue (36--48 s, 34 finestre da 6 s) con Qwen3-VL-8B e filtro Domain Knowledge.}
+\label{tab:ablation_6stage}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{lccccccc}
+\toprule
+\textbf{Configurazione} & \textbf{Acc. Macro} & \textbf{Stoppage (\%)} & \textbf{Dribbling (\%)} & \textbf{Classi} & \textbf{Eventi Ricchi} & \textbf{Entropia (bit)} & \textbf{DFG (N / E)} \\
+\midrule
+Test 1: Panorama Raw & 0.0\% (0/5) & 52.9\% & 8.8\% & 6 & 2 & 1.84 & 6 / 12 \\
+Test 2: Dynamic ROI Raw & 20.0\% (1/5) & 0.0\% & 58.8\% & 6 & 5 & 1.77 & 6 / 12 \\
+Test 3: ROI + Asymmetric Trails & 20.0\% (1/5) & 0.0\% & 73.5\% & 4 & 8 & 1.19 & 4 / 10 \\
+Test 4a: Balanced YOLO (Biased Prompt) & 20.0\% (1/5) & 0.0\% & 0.0\% & 3 & 34 & 1.45 & 3 / 9 \\
+Test 4b: Balanced YOLO (Neutral Prompt) & 40.0\% (2/5) & 0.0\% & 14.7\% & 6 & 26 & 2.27 & 6 / 14 \\
+\midrule
+\textbf{Test 5: Neuro-Symbolic (Test 4b + Domain Knowledge)} & 100.0\% (5/5) & 0.0\% & 5.9\% & 10 & 27 & 2.82 & 10 / 21 \\
+\bottomrule
+\end{tabular}%
+}
+\end{table}

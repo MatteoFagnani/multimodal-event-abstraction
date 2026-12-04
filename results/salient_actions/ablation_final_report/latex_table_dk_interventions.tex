@@ -1,0 +1,23 @@
+\begin{table}[htbp]
+\centering
+\caption{Regole deterministiche di Domain Knowledge (IFAB e cinematica) e interventi applicati su Test 4b $\rightarrow$ Test 5.}
+\label{tab:dk_interventions}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{lllc}
+\toprule
+\textbf{Regola} & \textbf{Livello} & \textbf{Vincolo Fisico / Regolamentare} & \textbf{Interventi (T4b $\rightarrow$ T5)} \\
+\midrule
+DK-M1 & Macro & Corner kick attacking/defending polarity fixed by pitch half (x vs 52.5 m) and target penalty box. & 1 \\
+DK-M2 & Macro & Visits both penalty boxes, longitudinal range $\ge$ 75 m, $\le$20s span $\ge$ 60 m, sprint fraction $\ge$ 25\%. & 1 \\
+DK-M3 & Macro & Rejects Defensive\_Action when $\ge$ 60\% frames in midfield, $<$ 5\% in RBOX, median x $<$ 70 m. & 1 \\
+DK-M4 & Macro & Detects corner-kick set piece when ball stationary $\ge$ 45\% with corner + single-box presence. & 0 \\
+DK-W1 & Micro (6s) & Prior Set\_Piece\_Preparation + corner zone + enters box + net disp $\ge$ 15 m + p90 ball speed $\ge$ 15 m/s. & 2 \\
+DK-W2 & Micro (6s) & Reassigns Dribbling\_or\_Carry with p90 $\ge$ 30 m/s or net $\ge$ 40 m to Shot\_or\_Goal\_Chance or Long\_Pass. & 2 \\
+DK-W3 & Micro (6s) & Reassigns Dribbling\_or\_Carry from own goal line (x $\ge$ 95 m), dx $\le$ -20 m, player speed $<$ 18 km/h. & 1 \\
+DK-W4 & Micro (6s) & Longitudinal run |dx| $\ge$ 35 m into penalty box with $\ge$ 50\% sprint frames and peak $\ge$ 28 km/h. & 1 \\
+DK-W5 & Micro (6s) & Rejects non-corner Set\_Piece\_Preparation/Stoppage when median ball speed $\ge$ 4 m/s and net disp $\ge$ 12 m. & 1 \\
+DK-W6 & Micro (6s) & Rejects Set\_Piece\_Preparation when px\_span $\ge$ 300 px, med speed $\ge$ 3 m/s, and sprint fraction $\ge$ 10\%. & 1 \\
+\bottomrule
+\end{tabular}%
+}
+\end{table}

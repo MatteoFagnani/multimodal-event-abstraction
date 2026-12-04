@@ -1,0 +1,118 @@
+{
+  "condition": "Test_5_NeuroSymbolic",
+  "n_actions": 5,
+  "n_windows": 34,
+  "vlm_macro_accuracy_pct": 40.0,
+  "dk_macro_accuracy_pct": 100.0,
+  "macro_overrides": 3,
+  "micro_overrides": 8,
+  "macro_interventions": [
+    {
+      "action_id": "action_02_midfield_duels_contrasti",
+      "rule_id": "DK-M3",
+      "from": "Defensive_Action",
+      "to": "High_Intensity_Duels",
+      "reason": "Spatial constraint rejected Defensive_Action: mid_frac=0.71, RBOX_frac=0.016, median_x=55.6m, hi_frac=0.26, contest=0.25, duels=2."
+    },
+    {
+      "action_id": "action_04_box_to_box_counterattack",
+      "rule_id": "DK-M2",
+      "from": "Defensive_Action",
+      "to": "Counterattack_Goal_Threat",
+      "reason": "Box-to-box transition: visits LBOX (121f) and RBOX (394f), range=103.6m, max_dx_20s=100.0m, sprint_frac=0.43."
+    },
+    {
+      "action_id": "action_05_offensive_corner_goal_chance",
+      "rule_id": "DK-M1",
+      "from": "Corner_Kick_Defensive_Scramble",
+      "to": "Corner_Kick_Offensive_Goal_Chance",
+      "reason": "IFAB Law 17 orientation correction: median_x=11.0m (<52.5m, TIL attacking left goal) with LBOX=334f > RBOX=0f."
+    }
+  ],
+  "micro_interventions": [
+    {
+      "action_id": "action_01_defensive_pressure_clearance",
+      "window_idx": 3,
+      "interval_s": "18-24s",
+      "rule_id": "DK-W6",
+      "from": "Set_Piece_Preparation",
+      "to": "Tackle_or_Duel",
+      "reason": "Set_Piece_Preparation contradicted by active kinematics (px_span=347px, med=3.5m/s, sprint_frac=0.13)."
+    },
+    {
+      "action_id": "action_01_defensive_pressure_clearance",
+      "window_idx": 4,
+      "interval_s": "24-30s",
+      "rule_id": "DK-W3",
+      "from": "Dribbling_or_Carry",
+      "to": "Defensive_Clearance",
+      "reason": "Ball launched 27.9m from own goal line (x0=103.8m) without player sprint (max=13.8km/h); reclassified as Defensive_Clearance."
+    },
+    {
+      "action_id": "action_02_midfield_duels_contrasti",
+      "window_idx": 3,
+      "interval_s": "18-24s",
+      "rule_id": "DK-W5",
+      "from": "Set_Piece_Preparation",
+      "to": "Pass",
+      "reason": "Ball in continuous active motion outside corner (med=5.8m/s, net=15.1m); reclassified from Set_Piece_Preparation to Pass."
+    },
+    {
+      "action_id": "action_02_midfield_duels_contrasti",
+      "window_idx": 4,
+      "interval_s": "24-30s",
+      "rule_id": "DK-W2",
+      "from": "Dribbling_or_Carry",
+      "to": "Long_Pass",
+      "reason": "Ballistic displacement (net=85.1m, x_span=59.6m, p90=67.5m/s) exceeds human dribbling bound; reclassified as Long_Pass."
+    },
+    {
+      "action_id": "action_03_defensive_corner_scramble",
+      "window_idx": 3,
+      "interval_s": "18-24s",
+      "rule_id": "DK-W1",
+      "from": "Defensive_Clearance",
+      "to": "Corner_Kick",
+      "reason": "IFAB Law 17 corner kick delivery after Set_Piece_Preparation: corner->box, net=31.6m, p90_ball_spd=22.0m/s."
+    },
+    {
+      "action_id": "action_04_box_to_box_counterattack",
+      "window_idx": 4,
+      "interval_s": "24-30s",
+      "rule_id": "DK-W4",
+      "from": "Defensive_Clearance",
+      "to": "Counterattack_Sprint",
+      "reason": "Counterattack sprint kinematics: |dx|=46.3m into penalty box, sprint_frac=1.00, max_player=31.1km/h."
+    },
+    {
+      "action_id": "action_05_offensive_corner_goal_chance",
+      "window_idx": 4,
+      "interval_s": "24-30s",
+      "rule_id": "DK-W1",
+      "from": "Set_Piece_Preparation",
+      "to": "Corner_Kick",
+      "reason": "IFAB Law 17 corner kick delivery after Set_Piece_Preparation: corner->box, net=29.9m, p90_ball_spd=25.2m/s."
+    },
+    {
+      "action_id": "action_05_offensive_corner_goal_chance",
+      "window_idx": 5,
+      "interval_s": "30-36s",
+      "rule_id": "DK-W2",
+      "from": "Dribbling_or_Carry",
+      "to": "Shot_or_Goal_Chance",
+      "reason": "Ballistic speed (62.8m/s) in penalty box after delivery/box finish cannot be dribbling; reclassified as Shot_or_Goal_Chance."
+    }
+  ],
+  "activity_distribution": {
+    "Set_Piece_Preparation": 10,
+    "Tackle_or_Duel": 8,
+    "Defensive_Clearance": 4,
+    "Pass": 4,
+    "Dribbling_or_Carry": 2,
+    "Corner_Kick": 2,
+    "Long_Pass": 1,
+    "Cross_into_Box": 1,
+    "Counterattack_Sprint": 1,
+    "Shot_or_Goal_Chance": 1
+  }
+}
